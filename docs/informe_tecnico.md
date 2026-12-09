@@ -44,6 +44,43 @@ Arquitectura **Lambda** sobre Docker Compose (diagrama interactivo en `docs/arqu
 | Trigger / ventana / watermark del streaming | 10 s / 1 min / 2 min | argumentos de `job_streaming.py` |
 | Límites de memoria por contenedor | `mem_limit` de cada servicio | `compose.yaml` |
 
+
+
+## 6. Diagrama
+
+```mermaid
+flowchart LR
+  subgraph Fuentes
+    G[Generador histórico]
+    P[Productor continuo]
+  end
+  subgraph Ingesta
+    I[Script de carga HDFS]
+    K[(Kafka topic\nmultipartición)]
+  end
+  subgraph HDFS[HDFS · NN + 2 DN · rep 2]
+    RAW[/raw/]
+    PROC[/processed/ Parquet/]
+    RES[/results/]
+    CK[/checkpoints/]
+  end
+  subgraph Spark[Spark · Master + 2 Workers]
+    B[Job batch\nDataFrame + RDD]
+    S[Structured Streaming\nalertas + ventanas 1 min]
+  end
+  Q[JupyterLab · Spark SQL]
+  M[Monitoreo: UI HDFS, UI Spark, logs]
+  G --> I --> RAW --> B --> PROC
+  B --> RES
+  P --> K --> S --> RES
+  S --> CK
+  RES --> Q
+  PROC --> Q
+  M -.-> HDFS
+  M -.-> Spark
+  M -.-> K
+  ```
+
 ## 3. Datos y calidad
 
 El generador produce 1.000.000 de registros con semilla fija (reproducibles) y agrega 2 % de duplicados,

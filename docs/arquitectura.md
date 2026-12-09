@@ -1,6 +1,6 @@
 # Arquitectura de la solución [4.1]
 
-> Borrador. La arquitectura propuesta es **Lambda simplificada**; si se cambia a Kappa, se reescriben las secciones 2 y 3.
+>La arquitectura propuesta es **Lambda simplificada**; si se cambia a Kappa, se reescriben las secciones 2 y 3.
 
 ## 1. Necesidades del caso
 
@@ -24,7 +24,7 @@
 
 ## 3. Decisión: Lambda simplificada
 
-Se elige Lambda porque el caso tiene dos necesidades distintas que el enunciado pide atender por separado: reprocesar e indicar sobre el historial completo (batch) y detectar condiciones críticas en tiempo casi real (streaming).
+Se elige Lambda porque el caso tiene dos necesidades distintas que el enunciado pide atender por separado: reprocesar e indicar sobre el historial completo (batch) y detectar condiciones críticas en tiempo casi real (streaming). Kappa solo usa un flojo de streaming para todo y reprocesa repitiendo los eventos de Kafka.
 
 **Cómo se mitiga la principal desventaja (duplicación de lógica):** las reglas de calidad y los umbrales viven en un único módulo Python compartido (`common/quality.py` o equivalente) que importan tanto el job batch como el job de streaming. Así las reglas se mantienen coherentes, como exige [4.3].
 
@@ -93,8 +93,3 @@ flowchart LR
   M -.-> Spark
   M -.-> K
 ```
-
-## 7. Pendiente
-
-- [ ] Fijar versiones de imágenes (fase 2) y añadirlas a la tabla de componentes
-- [ ] Exportar el diagrama como imagen para el informe y la presentación
