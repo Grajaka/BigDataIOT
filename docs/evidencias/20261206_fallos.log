@@ -1,0 +1,113 @@
+# Pruebas de fallos - 2026-12-06 17:18:38
+
+================ PRUEBA 1: caída de un DataNode (datanode2) (17:18:42)
+
+---- ANTES (17:18:42)
+Live datanodes (2):
+Name: 172.19.0.2:9866 (gdm-iot-datanode2-1.gdm-net)
+Name: 172.19.0.3:9866 (gdm-iot-datanode1-1.gdm-net)
+ Under-replicated blocks:	0 (0.0 %)
+ Missing blocks:		0
+ Corrupt blocks:		0
+The filesystem under path '/datos/raw/historico.csv' is HEALTHY
+Lectura completa de /datos/raw/historico.csv: 1020001 líneas de datos en 4 s
+
+---- DURANTE: docker compose stop datanode2 (17:18:50)
+El NameNode tarda ~10 min en declarar muerto un DataNode sin heartbeat; mientras tanto el
+cliente HDFS falla al intentar datanode2 y lee la otra réplica de cada bloque desde datanode1.
+Lectura completa de /datos/raw/historico.csv: 1020001 líneas de datos en 64 s
+El cliente HDFS escribió 57 líneas de avisos y trazas. Avisos:
+BlockReaderFactory:772 - I/O error constructing remote block reader for block BP-1861615703-172.19.0.4-1796519
+DFSClient:667 - Failed to connect to /172.19.0.2:9866 for file /datos/raw/historico.csv for block BP-186161570
+DFSClient:649 - Successfully connected to /172.19.0.3:9866 for BP-1861615703-172.19.0.4-1796519006051:blk_1073
+
+---- Escritura con un solo DataNode vivo (replicación configurada 2) (17:20:02)
+DataStreamer:1959 - Exception in createBlockOutputStream blk_1073745114_4290
+DataStreamer:1731 - Error Recovery for BP-1861615703-172.19.0.4-1796519006051:blk_1073745114_4290 in pipeline [DatanodeInfoWithStorage[172.19.0.2:9866
+DataStreamer:1850 - Abandoning BP-1861615703-172.19.0.4-1796519006051:blk_1073745114_4290
+DataStreamer:1857 - Excluding datanode DatanodeInfoWithStorage[172.19.0.2:9866,DS-1a7b6b9c-5d27-48ee-ba0f-7f4b78c93f52,DISK]
+Archivo escrito; factor de replicación pedido 2
+len=7 Live_repl=1
+Under-replicated blocks:	1 (100.0 %)
+
+---- DESPUÉS: docker compose start datanode2 (17:20:23)
+Live datanodes (2):
+Name: 172.19.0.2:9866 (gdm-iot-datanode2-1.gdm-net)
+Name: 172.19.0.3:9866 (gdm-iot-datanode1-1.gdm-net)
+ Under-replicated blocks:	0 (0.0 %)
+ Missing blocks:		0
+ Corrupt blocks:		0
+The filesystem under path '/datos/raw/historico.csv' is HEALTHY
+Lectura completa de /datos/raw/historico.csv: 1020001 líneas de datos en 3 s
+Archivo escrito con un solo DataNode, recién vuelto datanode2:
+len=7 Live_repl=1
+Under-replicated blocks:	1 (100.0 %)
+(el NameNode programa la segunda réplica en su monitor de redundancia; se revisa otra vez al final)
+
+================ PRUEBA 2: caída de un Worker en mitad del job batch (17:20:53)
+
+---- ANTES: Workers vivos (17:21:06)
+gdm-iot-spark-worker-1-1 running
+gdm-iot-spark-worker-2-1 running
+
+---- DURANTE: se lanza job_batch y a los 25 s se mata spark-worker-2 (docker kill) (17:21:06)
+spark-worker-2 detenido a las 17:21:33
+El job terminó con código 0 en 48 s
+Eventos de executor perdido / tareas relanzadas en el log del driver:
+      1 TaskSchedulerImpl: Lost executor 1 on spark-worker-2: worker lost: spark-worker-2:37505 got disassociated
+      1 TaskSetManager: Lost task 0.0 in stage 7.0 (TID 36) (spark-worker-1 executor 0): FetchFailed(null, shuffleId=1, mapIndex=-1, mapId=-1, reduceId=0, message=
+      1 TaskSetManager: Lost task 1.1 in stage 7.0 (TID 41) (spark-worker-1 executor 0): FetchFailed(null, shuffleId=1, mapIndex=-1, mapId=-1, reduceId=4, message=
+      1 TaskSetManager: Lost task 2.0 in stage 7.0 (TID 38) (spark-worker-1 executor 0): FetchFailed(null, shuffleId=1, mapIndex=-1, mapId=-1, reduceId=5, message=
+      1 TaskSetManager: Lost task 3.1 in stage 7.0 (TID 40) (spark-worker-1 executor 0): FetchFailed(null, shuffleId=1, mapIndex=-1, mapId=-1, reduceId=7, message=
+Resumen del job:
+  "leidos": 1020000,
+  "validos": 970211,
+  "invalidos": 29811,
+  "segundos": 40.6
+
+---- DESPUÉS: docker compose start spark-worker-2 (17:21:56)
+gdm-iot-spark-worker-1-1 running
+gdm-iot-spark-worker-2-1 running
+
+================ PRUEBA 3: detener el streaming y reanudarlo desde el checkpoint (17:22:07)
+
+---- ANTES: primera ejecución (90 s) con el productor enviando 20 ev/s (17:22:07)
+[alertas] batch=6 filas=202 entrada=20.2/s proceso=203.2/s duración=994 ms watermark=2026-12-06T22:21:09.000Z
+[alertas] batch=7 filas=163 entrada=16.3/s proceso=85.6/s duración=1904 ms watermark=2026-12-06T22:21:19.000Z
+[alertas] batch=8 filas=0 entrada=0.0/s proceso=0.0/s duración=464 ms watermark=2026-12-06T22:21:28.000Z
+Último batch: batch=8
+Alertas en HDFS (filas | registros Kafka distintos): 33188	33188
+
+---- DURANTE: job detenido; el productor sigue enviando 40 s (eventos que nadie consume) (17:24:00)
+Resumen: {"enviados": 800, "faltantes": 6, "invalidos": 16, "duplicados": 15, "tardios": 17}
+
+---- DESPUÉS: misma consulta, mismo checkpoint (60 s) (17:24:40)
+Primeros batches de la reanudación (el batchId continúa y el primero trae lo pendiente):
+[alertas] batch=9 filas=815 entrada=0.0/s proceso=92.0/s duración=8861 ms watermark=2026-12-06T22:21:28.000Z
+[alertas] batch=10 filas=0 entrada=0.0/s proceso=0.0/s duración=2494 ms watermark=2026-12-06T22:22:40.000Z
+[alertas] batch=11 filas=0 entrada=0.0/s proceso=0.0/s duración=5 ms watermark=2026-12-06T22:22:40.000Z
+Alertas en HDFS (filas | registros Kafka distintos): 33380	33380
+Si filas = registros distintos, no hubo duplicados al reanudar (exactly-once del sink de archivos).
+
+================ PRUEBA 4: reinicio completo del clúster (docker compose down + up, sin -v) (17:26:00)
+MD5-of-65536MD5-of-512CRC32C 0000020000000000000100006d1cd21d365d9f6e6ba9a2a553fd21d4
+## Bloques y estado (fsck)
+ Total size:	92651007 B
+ Total blocks (validated):	3 (avg. block size 30883669 B)
+ Average block replication:	2.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+The filesystem under path '/datos/raw/historico.csv' is HEALTHY
+## Último offset por partición del topic iot-sensores
+iot-sensores:0:39211
+iot-sensores:1:37645
+iot-sensores:2:37130
+
+== 5. Comparación
+RESULTADO: OK, los datos de HDFS y Kafka son idénticos antes y después del reinicio.
+
+================ PRUEBA 1 (revisión final): archivo escrito con un solo DataNode (17:27:07)
+len=7 Live_repl=2
+Under-replicated blocks:	0 (0.0 %)
+
+Fin: 17:27:15

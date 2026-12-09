@@ -1,0 +1,52 @@
+# Prueba de persistencia - 2026-12-05 23:32:00
+
+== 1. Foto ANTES del reinicio
+## Carpetas, archivos y bytes en /datos (hdfs dfs -count)
+           7            2           92651597 /datos
+## Checksum de /datos/raw/historico.csv
+MD5-of-65536MD5-of-512CRC32C 0000020000000000000100006d1cd21d365d9f6e6ba9a2a553fd21d4
+## Bloques y estado (fsck)
+ Total size:	92651007 B
+ Total blocks (validated):	3 (avg. block size 30883669 B)
+ Average block replication:	2.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+The filesystem under path '/datos/raw/historico.csv' is HEALTHY
+## Último offset por partición del topic iot-sensores
+iot-sensores:0:342
+iot-sensores:1:343
+iot-sensores:2:343
+
+== 2. Eliminar contenedores (docker compose down, SIN -v: los volúmenes se conservan)
+Contenedores eliminados: 10
+Contenedores del proyecto que quedan: 0
+Volúmenes que siguen existiendo:
+gdm-iot_hdfs-datanode1
+gdm-iot_hdfs-datanode2
+gdm-iot_hdfs-namenode
+gdm-iot_kafka-data
+gdm-iot_spark-events
+
+== 3. Levantar de nuevo (contenedores nuevos, mismos volúmenes)
+Esperando a que el NameNode salga de modo seguro...
+Safe mode is OFF
+
+== 4. Foto DESPUÉS del reinicio
+## Carpetas, archivos y bytes en /datos (hdfs dfs -count)
+           7            2           92651597 /datos
+## Checksum de /datos/raw/historico.csv
+MD5-of-65536MD5-of-512CRC32C 0000020000000000000100006d1cd21d365d9f6e6ba9a2a553fd21d4
+## Bloques y estado (fsck)
+ Total size:	92651007 B
+ Total blocks (validated):	3 (avg. block size 30883669 B)
+ Average block replication:	2.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+The filesystem under path '/datos/raw/historico.csv' is HEALTHY
+## Último offset por partición del topic iot-sensores
+iot-sensores:0:342
+iot-sensores:1:343
+iot-sensores:2:343
+
+== 5. Comparación
+RESULTADO: OK, los datos de HDFS y Kafka son idénticos antes y después del reinicio.

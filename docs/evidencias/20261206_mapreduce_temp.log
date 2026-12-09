@@ -1,0 +1,53 @@
+26/12/06 19:39:26 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                Linaje del RDD (el salto de indentación marca el shuffle):
+(4) PythonRDD[12] at RDD at PythonRDD.scala:53 []
+ |  MapPartitionsRDD[11] at mapPartitions at PythonRDD.scala:160 []
+ |  ShuffledRDD[10] at partitionBy at NativeMethodAccessorImpl.java:0 []
+ +-(4) PairwiseRDD[9] at reduceByKey at /workspace/mapreduce/temp_promedio_rdd.py:30 []
+    |  PythonRDD[8] at reduceByKey at /workspace/mapreduce/temp_promedio_rdd.py:30 []
+    |  MapPartitionsRDD[7] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  MapPartitionsRDD[6] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  SQLExecutionRDD[5] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  MapPartitionsRDD[4] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  MapPartitionsRDD[3] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  FileScanRDD[2] at javaToPython at NativeMethodAccessorImpl.java:0 []
+Particiones: entrada=4  después del shuffle=4
+[Stage 1:>                                                          (0 + 4) / 4][Stage 1:==============>                                            (1 + 3) / 4][Stage 1:=============================>                             (2 + 2) / 4]                                                                                [Stage 8:>                                                          (0 + 4) / 4][Stage 8:============================================>              (3 + 1) / 4]                                                                                [Stage 16:>                                                         (0 + 4) / 4]                                                                                Grupos RDD: 180  Grupos DataFrame: 180  Diferencias: 0
+[Stage 28:>                                                         (0 + 4) / 4]                                                                                +---------+----------+------------------+--------------+------------------+-------------+
+|   region|     fecha| temp_promedio_rdd|mediciones_rdd|  temp_promedio_df|mediciones_df|
++---------+----------+------------------+--------------+------------------+-------------+
+|Antioquia|2026-11-01|22.106736204576073|          5944|22.106736204576073|         5944|
+|Antioquia|2026-11-02|21.967427937915726|          5863|21.967427937915726|         5863|
+|Antioquia|2026-11-03|22.026173764906293|          5870|22.026173764906293|         5870|
+|Antioquia|2026-11-04| 22.15175675675676|          5920| 22.15175675675676|         5920|
+|Antioquia|2026-11-05|22.055095595766417|          5858|22.055095595766417|         5858|
++---------+----------+------------------+--------------+------------------+-------------+
+only showing top 5 rows
+
+[Stage 34:>                                                         (0 + 1) / 1]                                                                                Planes de Catalyst (DataFrame):
+== Parsed Logical Plan ==
+'Aggregate ['region, cast('fecha as string) AS fecha#44], ['region, cast('fecha as string) AS fecha#44, avg('temperature) AS temp_promedio_df#62, count(1) AS mediciones_df#64L]
++- Relation [event_id#0,device_id#1,timestamp#2,region#3,temperature#4,humidity#5,soil_moisture#6,battery_level#7,protocol#8,water_turbidity#9,solar_battery_level#10,alerta_temperatura#11,alerta_suelo#12,alerta_bateria#13,es_critico#14,fecha#15] parquet
+
+== Analyzed Logical Plan ==
+region: string, fecha: string, temp_promedio_df: double, mediciones_df: bigint
+Aggregate [region#3, cast(fecha#15 as string)], [region#3, cast(fecha#15 as string) AS fecha#44, avg(temperature#4) AS temp_promedio_df#62, count(1) AS mediciones_df#64L]
++- Relation [event_id#0,device_id#1,timestamp#2,region#3,temperature#4,humidity#5,soil_moisture#6,battery_level#7,protocol#8,water_turbidity#9,solar_battery_level#10,alerta_temperatura#11,alerta_suelo#12,alerta_bateria#13,es_critico#14,fecha#15] parquet
+
+== Optimized Logical Plan ==
+Aggregate [region#3, _groupingexpression#156], [region#3, _groupingexpression#156 AS fecha#44, avg(temperature#4) AS temp_promedio_df#62, count(1) AS mediciones_df#64L]
++- Project [region#3, temperature#4, cast(fecha#15 as string) AS _groupingexpression#156]
+   +- Relation [event_id#0,device_id#1,timestamp#2,region#3,temperature#4,humidity#5,soil_moisture#6,battery_level#7,protocol#8,water_turbidity#9,solar_battery_level#10,alerta_temperatura#11,alerta_suelo#12,alerta_bateria#13,es_critico#14,fecha#15] parquet
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[region#3, _groupingexpression#156], functions=[avg(temperature#4), count(1)], output=[region#3, fecha#44, temp_promedio_df#62, mediciones_df#64L])
+   +- Exchange hashpartitioning(region#3, _groupingexpression#156, 12), ENSURE_REQUIREMENTS, [plan_id=540]
+      +- HashAggregate(keys=[region#3, _groupingexpression#156], functions=[partial_avg(temperature#4), partial_count(1)], output=[region#3, _groupingexpression#156, sum#111, count#112L, count#113L])
+         +- Project [region#3, temperature#4, cast(fecha#15 as string) AS _groupingexpression#156]
+            +- FileScan parquet [region#3,temperature#4,fecha#15] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:8020/datos/processed/sensores], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<region:string,temperature:double>
+
+[Stage 35:>                                                         (0 + 4) / 4]                                                                                Ronda | RDD (s) | DataFrame (s)
+[Stage 39:>                                                         (0 + 4) / 4][Stage 39:==============>                                           (1 + 3) / 4][Stage 39:=============================>                            (2 + 2) / 4]                                                                                  1   |    2.90 |    0.53   (RDD 5.4 veces más lento)
+[Stage 44:>                                                         (0 + 4) / 4][Stage 44:==============>                                           (1 + 3) / 4][Stage 44:=============================>                            (2 + 2) / 4]                                                                                  2   |    2.86 |    0.37   (RDD 7.7 veces más lento)
+[Stage 49:>                                                         (0 + 4) / 4][Stage 49:==============>                                           (1 + 3) / 4][Stage 49:=============================>                            (2 + 2) / 4][Stage 49:===========================================>              (3 + 1) / 4]                                                                                  3   |    3.19 |    0.29   (RDD 11.2 veces más lento)

@@ -1,0 +1,20 @@
+{
+  "faltante_battery_level": 5035,
+  "faltante_device_id": 4919,
+  "faltante_event_id": 4974,
+  "faltante_humidity": 5013,
+  "faltante_protocol": 4969,
+  "faltante_region": 5015,
+  "faltante_soil_moisture": 4919,
+  "faltante_solar_battery_level": 5120,
+  "faltante_temperature": 4923,
+  "faltante_water_turbidity": 5113,
+  "fuera_rango_temperature": 16631,
+  "fuera_rango_humidity": 16570,
+  "fuera_rango_soil_moisture": 16678,
+  "fuera_rango_battery_level": 16710,
+  "fuera_rango_water_turbidity": 16713,
+  "fuera_rango_solar_battery_level": 16698,
+  "duplicados": 100000,
+  "total_filas": 5100000
+}

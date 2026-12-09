@@ -1,0 +1,17 @@
+{
+  "faltante_battery_level": 1,
+  "faltante_event_id": 1,
+  "faltante_humidity": 1,
+  "faltante_region": 2,
+  "faltante_solar_battery_level": 1,
+  "faltante_temperature": 1,
+  "faltante_water_turbidity": 3,
+  "fuera_rango_temperature": 3,
+  "fuera_rango_humidity": 6,
+  "fuera_rango_soil_moisture": 4,
+  "fuera_rango_battery_level": 3,
+  "fuera_rango_water_turbidity": 0,
+  "fuera_rango_solar_battery_level": 4,
+  "duplicados": 20,
+  "total_filas": 1020
+}

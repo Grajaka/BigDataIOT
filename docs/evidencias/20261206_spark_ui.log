@@ -1,0 +1,185 @@
+Aplicación gdm-batch (app-20261206143529-0000), duración 41.9 s
+
+Executors
+       0  spark-worker-1   núcleos=2  tareas=100
+       1  spark-worker-2   núcleos=2  tareas=102
+  driver  jupyter          núcleos=0  tareas=0
+
+Stages (del primero al último)
+   id  tareas    seg  shuffle escrito  shuffle leído  tareas por executor  operación
+    0       4   25.1      77,205.8 KB         0.0 KB  spark-worker-1:2, spark-worker-2:2  parquet at NativeMethodAccessorImpl.java:0
+    1  omitido: reutiliza un resultado anterior
+    2      16   28.8           0.0 KB    77,205.8 KB  spark-worker-1:8, spark-worker-2:8  parquet at NativeMethodAccessorImpl.java:0
+    3  omitido: reutiliza un resultado anterior
+    4      16    4.2      58,442.3 KB         0.0 KB  spark-worker-1:8, spark-worker-2:8  parquet at NativeMethodAccessorImpl.java:0
+    5  omitido: reutiliza un resultado anterior
+    6  omitido: reutiliza un resultado anterior
+    7       6   17.9           0.0 KB    58,442.3 KB  spark-worker-1:3, spark-worker-2:3  parquet at NativeMethodAccessorImpl.java:0
+    8  omitido: reutiliza un resultado anterior
+    9       1    0.8           0.0 KB         0.0 KB  spark-worker-1:1     parquet at NativeMethodAccessorImpl.java:0
+   10  omitido: reutiliza un resultado anterior
+   11      16    1.8         119.1 KB         0.0 KB  spark-worker-1:8, spark-worker-2:8  parquet at NativeMethodAccessorImpl.java:0
+   12  omitido: reutiliza un resultado anterior
+   13  omitido: reutiliza un resultado anterior
+   14       1    0.1           0.0 KB       119.1 KB  spark-worker-2:1     parquet at NativeMethodAccessorImpl.java:0
+   15  omitido: reutiliza un resultado anterior
+   16      16    1.1          89.8 KB         0.0 KB  spark-worker-1:8, spark-worker-2:8  parquet at NativeMethodAccessorImpl.java:0
+   17  omitido: reutiliza un resultado anterior
+   18  omitido: reutiliza un resultado anterior
+   19       1    0.1           0.0 KB        89.8 KB  spark-worker-2:1     parquet at NativeMethodAccessorImpl.java:0
+   20  omitido: reutiliza un resultado anterior
+   21      16    0.7           6.6 KB         0.0 KB  spark-worker-1:8, spark-worker-2:8  parquet at NativeMethodAccessorImpl.java:0
+   22  omitido: reutiliza un resultado anterior
+   23  omitido: reutiliza un resultado anterior
+   24       1    0.1           0.0 KB         6.6 KB  spark-worker-2:1     parquet at NativeMethodAccessorImpl.java:0
+   25  omitido: reutiliza un resultado anterior
+   26      16    1.7          70.0 KB         0.0 KB  spark-worker-1:8, spark-worker-2:8  parquet at NativeMethodAccessorImpl.java:0
+   27  omitido: reutiliza un resultado anterior
+   28  omitido: reutiliza un resultado anterior
+   29       1    0.1           0.0 KB        70.0 KB  spark-worker-2:1     parquet at NativeMethodAccessorImpl.java:0
+   30  omitido: reutiliza un resultado anterior
+   31      16    0.5          13.7 KB         0.0 KB  spark-worker-1:8, spark-worker-2:8  parquet at NativeMethodAccessorImpl.java:0
+   32  omitido: reutiliza un resultado anterior
+   33  omitido: reutiliza un resultado anterior
+   34       1    0.1           0.0 KB        13.7 KB  spark-worker-2:1     parquet at NativeMethodAccessorImpl.java:0
+   35       4    1.4           0.2 KB         0.0 KB  spark-worker-1:2, spark-worker-2:2  count at NativeMethodAccessorImpl.java:0
+   36  omitido: reutiliza un resultado anterior
+   37       1    0.0           0.0 KB         0.2 KB  spark-worker-2:1     count at NativeMethodAccessorImpl.java:0
+   38  omitido: reutiliza un resultado anterior
+   39      16    0.1           0.9 KB         0.0 KB  spark-worker-1:8, spark-worker-2:8  count at NativeMethodAccessorImpl.java:0
+   40  omitido: reutiliza un resultado anterior
+   41  omitido: reutiliza un resultado anterior
+   42       1    0.0           0.0 KB         0.9 KB  spark-worker-1:1     count at NativeMethodAccessorImpl.java:0
+   43  omitido: reutiliza un resultado anterior
+   44      16    0.4           0.9 KB         0.0 KB  spark-worker-1:8, spark-worker-2:8  count at NativeMethodAccessorImpl.java:0
+   45  omitido: reutiliza un resultado anterior
+   46  omitido: reutiliza un resultado anterior
+   47       1    0.0           0.0 KB         0.9 KB  spark-worker-2:1     count at NativeMethodAccessorImpl.java:0
+   48  omitido: reutiliza un resultado anterior
+   49      16    0.2           0.9 KB         0.0 KB  spark-worker-1:8, spark-worker-2:8  count at NativeMethodAccessorImpl.java:0
+   50  omitido: reutiliza un resultado anterior
+   51  omitido: reutiliza un resultado anterior
+   52       1    0.0           0.0 KB         0.9 KB  spark-worker-1:1     count at NativeMethodAccessorImpl.java:0
+   53  omitido: reutiliza un resultado anterior
+   54      16    0.4           0.9 KB         0.0 KB  spark-worker-1:8, spark-worker-2:8  count at NativeMethodAccessorImpl.java:0
+   55  omitido: reutiliza un resultado anterior
+   56  omitido: reutiliza un resultado anterior
+   57       1    0.0           0.0 KB         0.9 KB  spark-worker-1:1     count at NativeMethodAccessorImpl.java:0
+   58       1    1.0           0.0 KB         0.0 KB  spark-worker-1:1     json at NativeMethodAccessorImpl.java:0
+
+Aplicación gdm-mapreduce-rdd (app-20261206193927-0001), duración 33.9 s
+
+Executors
+       0  spark-worker-1   núcleos=2  tareas=46
+       1  spark-worker-2   núcleos=2  tareas=39
+  driver  jupyter          núcleos=0  tareas=0
+
+Stages (del primero al último)
+   id  tareas    seg  shuffle escrito  shuffle leído  tareas por executor  operación
+    0       1    0.9           0.0 KB         0.0 KB  spark-worker-1:1     parquet at NativeMethodAccessorImpl.java:0
+    1       4   21.1           5.5 KB         0.0 KB  spark-worker-1:2, spark-worker-2:2  reduceByKey at /workspace/mapreduce/temp_prom
+    2       1    0.2           0.0 KB         1.4 KB  spark-worker-1:1     runJob at PythonRDD.scala:181
+    3  omitido: reutiliza un resultado anterior
+    4       4    1.0           0.2 KB         5.5 KB  spark-worker-1:2, spark-worker-2:2  count at NativeMethodAccessorImpl.java:0
+    5  omitido: reutiliza un resultado anterior
+    6  omitido: reutiliza un resultado anterior
+    7       1    0.0           0.0 KB         0.2 KB  spark-worker-2:1     count at NativeMethodAccessorImpl.java:0
+    8       4    4.2           7.2 KB         0.0 KB  spark-worker-1:2, spark-worker-2:2  count at NativeMethodAccessorImpl.java:0
+    9  omitido: reutiliza un resultado anterior
+   10       1    0.1           0.1 KB         7.2 KB  spark-worker-1:1     count at NativeMethodAccessorImpl.java:0
+   11  omitido: reutiliza un resultado anterior
+   12  omitido: reutiliza un resultado anterior
+   13       1    0.0           0.0 KB         0.1 KB  spark-worker-1:1     count at NativeMethodAccessorImpl.java:0
+   14  omitido: reutiliza un resultado anterior
+   15       4    0.8           9.8 KB         5.5 KB  spark-worker-1:2, spark-worker-2:2  count at NativeMethodAccessorImpl.java:0
+   16       4    2.3          10.2 KB         0.0 KB  spark-worker-1:2, spark-worker-2:2  count at NativeMethodAccessorImpl.java:0
+   17  omitido: reutiliza un resultado anterior
+   18  omitido: reutiliza un resultado anterior
+   19  omitido: reutiliza un resultado anterior
+   20       1    0.2           0.1 KB        20.0 KB  spark-worker-1:1     count at NativeMethodAccessorImpl.java:0
+   21  omitido: reutiliza un resultado anterior
+   22  omitido: reutiliza un resultado anterior
+   23  omitido: reutiliza un resultado anterior
+   24  omitido: reutiliza un resultado anterior
+   25       1    0.0           0.0 KB         0.1 KB  spark-worker-1:1     count at NativeMethodAccessorImpl.java:0
+   26  omitido: reutiliza un resultado anterior
+   27       4    0.8           9.8 KB         5.5 KB  spark-worker-1:2, spark-worker-2:2  showString at NativeMethodAccessorImpl.java:0
+   28       4    1.8          10.2 KB         0.0 KB  spark-worker-1:2, spark-worker-2:2  showString at NativeMethodAccessorImpl.java:0
+   29  omitido: reutiliza un resultado anterior
+   30  omitido: reutiliza un resultado anterior
+   31  omitido: reutiliza un resultado anterior
+   32       1    0.1           0.0 KB        20.0 KB  spark-worker-1:1     showString at NativeMethodAccessorImpl.java:0
+   33  omitido: reutiliza un resultado anterior
+   34       1    0.5           0.0 KB         5.5 KB  spark-worker-2:1     parquet at NativeMethodAccessorImpl.java:0
+   35       4    3.2           0.0 KB         0.0 KB  spark-worker-1:2, spark-worker-2:2  count at NativeMethodAccessorImpl.java:0
+   36       4    0.3           0.2 KB         0.0 KB  spark-worker-1:2, spark-worker-2:2  count at NativeMethodAccessorImpl.java:0
+   37  omitido: reutiliza un resultado anterior
+   38       1    0.0           0.0 KB         0.2 KB  spark-worker-1:1     count at NativeMethodAccessorImpl.java:0
+   39       4    9.6           5.5 KB         0.0 KB  spark-worker-1:2, spark-worker-2:2  reduceByKey at /workspace/mapreduce/temp_prom
+   40       4    0.5           0.0 KB         5.5 KB  spark-worker-1:2, spark-worker-2:2  collect at /workspace/mapreduce/temp_promedio
+   41       4    1.1           8.2 KB         0.0 KB  spark-worker-1:2, spark-worker-2:2  collect at /workspace/mapreduce/temp_promedio
+   42  omitido: reutiliza un resultado anterior
+   43       1    0.0           0.0 KB         8.2 KB  spark-worker-1:1     collect at /workspace/mapreduce/temp_promedio
+   44       4    9.0           5.5 KB         0.0 KB  spark-worker-1:2, spark-worker-2:2  reduceByKey at /workspace/mapreduce/temp_prom
+   45       4    0.7           0.0 KB         5.5 KB  spark-worker-1:2, spark-worker-2:2  collect at /workspace/mapreduce/temp_promedio
+   46       4    0.3           8.2 KB         0.0 KB  spark-worker-1:2, spark-worker-2:2  collect at /workspace/mapreduce/temp_promedio
+   47  omitido: reutiliza un resultado anterior
+   48       1    0.0           0.0 KB         8.2 KB  spark-worker-2:1     collect at /workspace/mapreduce/temp_promedio
+   49       4    9.9           5.5 KB         0.0 KB  spark-worker-1:2, spark-worker-2:2  reduceByKey at /workspace/mapreduce/temp_prom
+   50       4    0.4           0.0 KB         5.5 KB  spark-worker-1:2, spark-worker-2:2  collect at /workspace/mapreduce/temp_promedio
+   51       4    0.4           8.2 KB         0.0 KB  spark-worker-1:2, spark-worker-2:2  collect at /workspace/mapreduce/temp_promedio
+   52  omitido: reutiliza un resultado anterior
+   53       1    0.0           0.0 KB         8.2 KB  spark-worker-1:1     collect at /workspace/mapreduce/temp_promedio
+
+Aplicación gdm-mapreduce-criticos (app-20261206194014-0002), duración 29.7 s
+
+Executors
+       0  spark-worker-1   núcleos=2  tareas=30
+       1  spark-worker-2   núcleos=2  tareas=30
+  driver  jupyter          núcleos=0  tareas=0
+
+Stages (del primero al último)
+   id  tareas    seg  shuffle escrito  shuffle leído  tareas por executor  operación
+    0       1    0.7           0.0 KB         0.0 KB  spark-worker-1:1     parquet at NativeMethodAccessorImpl.java:0
+    1       4    9.3           0.0 KB         0.0 KB  spark-worker-1:2, spark-worker-2:2  count at NativeMethodAccessorImpl.java:0
+    2       4    0.9           0.2 KB         0.0 KB  spark-worker-1:2, spark-worker-2:2  count at NativeMethodAccessorImpl.java:0
+    3  omitido: reutiliza un resultado anterior
+    4       1    0.1           0.0 KB         0.2 KB  spark-worker-2:1     count at NativeMethodAccessorImpl.java:0
+    5       4   11.7           0.0 KB         0.0 KB  spark-worker-1:2, spark-worker-2:2  count at /workspace/mapreduce/criticos_rdd.py
+    6       4   12.7           5.3 KB         0.0 KB  spark-worker-1:2, spark-worker-2:2  reduceByKey at /workspace/mapreduce/criticos_
+    7       4    0.7           0.0 KB         5.3 KB  spark-worker-1:2, spark-worker-2:2  collect at /workspace/mapreduce/criticos_rdd.
+    8       4    7.8           5.3 KB         0.0 KB  spark-worker-1:2, spark-worker-2:2  reduceByKey at /workspace/mapreduce/criticos_
+    9       4    0.5           0.0 KB         5.3 KB  spark-worker-1:2, spark-worker-2:2  collect at /workspace/mapreduce/criticos_rdd.
+   10       4   11.2           0.0 KB         0.0 KB  spark-worker-1:2, spark-worker-2:2  count at /workspace/mapreduce/criticos_rdd.py
+   11       4    7.3           0.0 KB         0.0 KB  spark-worker-1:2, spark-worker-2:2  count at /workspace/mapreduce/criticos_rdd.py
+   12  omitido: reutiliza un resultado anterior
+   13       1    0.1           0.0 KB         1.3 KB  spark-worker-1:1     runJob at PythonRDD.scala:181
+   14       1    0.0           0.0 KB         0.0 KB  spark-worker-2:1     parquet at NativeMethodAccessorImpl.java:0
+   15  omitido: reutiliza un resultado anterior
+   16       4    0.6           0.2 KB         5.3 KB  spark-worker-1:2, spark-worker-2:2  count at NativeMethodAccessorImpl.java:0
+   17  omitido: reutiliza un resultado anterior
+   18  omitido: reutiliza un resultado anterior
+   19       1    0.0           0.0 KB         0.2 KB  spark-worker-1:1     count at NativeMethodAccessorImpl.java:0
+   20       1    0.1           0.1 KB         0.0 KB  spark-worker-1:1     count at NativeMethodAccessorImpl.java:0
+   21  omitido: reutiliza un resultado anterior
+   22       1    0.0           0.0 KB         0.1 KB  spark-worker-1:1     count at NativeMethodAccessorImpl.java:0
+   23  omitido: reutiliza un resultado anterior
+   24       4    1.0          10.4 KB         5.3 KB  spark-worker-1:2, spark-worker-2:2  count at NativeMethodAccessorImpl.java:0
+   25       1    0.2           6.7 KB         0.0 KB  spark-worker-2:1     count at NativeMethodAccessorImpl.java:0
+   26  omitido: reutiliza un resultado anterior
+   27  omitido: reutiliza un resultado anterior
+   28  omitido: reutiliza un resultado anterior
+   29       1    0.2           0.1 KB        17.1 KB  spark-worker-2:1     count at NativeMethodAccessorImpl.java:0
+   30  omitido: reutiliza un resultado anterior
+   31  omitido: reutiliza un resultado anterior
+   32  omitido: reutiliza un resultado anterior
+   33  omitido: reutiliza un resultado anterior
+   34       1    0.0           0.0 KB         0.1 KB  spark-worker-2:1     count at NativeMethodAccessorImpl.java:0
+   35  omitido: reutiliza un resultado anterior
+   36       4    0.6           0.3 KB         5.3 KB  spark-worker-1:2, spark-worker-2:2  first at /workspace/mapreduce/criticos_rdd.py
+   37  omitido: reutiliza un resultado anterior
+   38  omitido: reutiliza un resultado anterior
+   39       1    0.0           0.0 KB         0.3 KB  spark-worker-2:1     first at /workspace/mapreduce/criticos_rdd.py
+   40  omitido: reutiliza un resultado anterior
+   41       1    0.5           0.0 KB         5.3 KB  spark-worker-1:1     parquet at NativeMethodAccessorImpl.java:0
+

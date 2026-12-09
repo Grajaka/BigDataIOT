@@ -1,0 +1,193 @@
+# Infraestructura del proyecto integrador GDM: HDFS + Spark + Kafka + JupyterLab.
+# Arranque: scripts/start.sh  ·  Detención: scripts/stop.sh  ·  Verificación: scripts/check.sh
+name: gdm-iot
+
+x-hadoop: &hadoop
+  build: ./docker/hadoop
+  image: gdm/hadoop:3.4.2
+  env_file: ./config/hadoop.env
+  networks: [gdm-net]
+  restart: unless-stopped
+
+x-spark: &spark
+  build: ./docker/spark
+  image: gdm/spark:3.5.10
+  networks: [gdm-net]
+  restart: unless-stopped
+  volumes:
+    - ./config/spark/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+    - ./config/spark/log4j2.properties:/opt/spark/conf/log4j2.properties:ro
+    - spark-events:/opt/spark/spark-events
+
+x-spark-worker: &spark-worker
+  <<: *spark
+  depends_on:
+    spark-master: { condition: service_healthy }
+  command: >
+    /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    --cores ${SPARK_WORKER_CORES:-2} --memory ${SPARK_WORKER_MEMORY:-2g}
+  mem_limit: ${SPARK_WORKER_MEM_LIMIT:-2560m}
+  cpus: ${SPARK_WORKER_CORES:-2}
+
+services:
+  # ---------- HDFS: 1 NameNode + 2 DataNodes, replicación 2 ----------
+  namenode:
+    <<: *hadoop
+    hostname: namenode
+    command: ["hdfs", "namenode"]
+    environment:
+      ENSURE_NAMENODE_DIR: /hadoop/dfs/name
+      HADOOP_HEAPSIZE_MAX: 512m
+    ports: ["9870:9870"]
+    volumes: [hdfs-namenode:/hadoop/dfs]
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9870/ >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  datanode1:
+    <<: *hadoop
+    hostname: datanode1
+    command: ["hdfs", "datanode"]
+    environment: { HADOOP_HEAPSIZE_MAX: 384m }
+    ports: ["9864:9864"]
+    volumes: [hdfs-datanode1:/hadoop/dfs]
+    mem_limit: 768m
+    depends_on: { namenode: { condition: service_healthy } }
+    healthcheck: &dn-health
+      test: ["CMD-SHELL", "curl -fs http://localhost:9864/ >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  datanode2:
+    <<: *hadoop
+    hostname: datanode2
+    command: ["hdfs", "datanode"]
+    environment: { HADOOP_HEAPSIZE_MAX: 384m }
+    ports: ["9865:9864"]
+    volumes: [hdfs-datanode2:/hadoop/dfs]
+    mem_limit: 768m
+    depends_on: { namenode: { condition: service_healthy } }
+    healthcheck: *dn-health
+
+  # ---------- Kafka: 1 broker en modo KRaft ----------
+  kafka:
+    image: apache/kafka:4.3.2
+    hostname: kafka
+    networks: [gdm-net]
+    restart: unless-stopped
+    ports: ["29092:29092"]
+    environment:
+      CLUSTER_ID: gdm-iot-kafka-cluster-01
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:29092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: ${KAFKA_PARTITIONS:-3}
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_LOG_RETENTION_HOURS: 168
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+    volumes: [kafka-data:/var/lib/kafka/data]
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
+
+  # Crea el topic de sensores con varias particiones (se ejecuta una vez y termina)
+  kafka-init:
+    image: apache/kafka:4.3.2
+    networks: [gdm-net]
+    depends_on: { kafka: { condition: service_healthy } }
+    restart: "no"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists
+        --topic ${KAFKA_TOPIC:-iot-sensores} --partitions ${KAFKA_PARTITIONS:-3} --replication-factor 1 &&
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --describe --topic ${KAFKA_TOPIC:-iot-sensores}
+
+  # ---------- Spark: 1 Master + 2 Workers ----------
+  spark-master:
+    <<: *spark
+    hostname: spark-master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master --host spark-master
+    environment: { SPARK_DAEMON_MEMORY: 512m }
+    ports: ["8080:8080", "7077:7077"]
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8080/json/ >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  spark-worker-1:
+    <<: *spark-worker
+    hostname: spark-worker-1
+    environment: { SPARK_DAEMON_MEMORY: 384m, SPARK_WORKER_WEBUI_PORT: 8081, SPARK_LOCAL_HOSTNAME: spark-worker-1 }
+    ports: ["8081:8081"]
+
+  spark-worker-2:
+    <<: *spark-worker
+    hostname: spark-worker-2
+    environment: { SPARK_DAEMON_MEMORY: 384m, SPARK_WORKER_WEBUI_PORT: 8082, SPARK_LOCAL_HOSTNAME: spark-worker-2 }
+    ports: ["8082:8082"]
+
+  # Historial de aplicaciones terminadas (etapas, tareas y shuffle para los experimentos)
+  spark-history:
+    <<: *spark
+    hostname: spark-history
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.history.HistoryServer
+    environment: { SPARK_DAEMON_MEMORY: 384m }
+    ports: ["18080:18080"]
+    mem_limit: 768m
+
+  # ---------- Cliente: JupyterLab (driver de Spark) ----------
+  jupyter:
+    <<: *spark
+    hostname: jupyter
+    command: >
+      jupyter lab --ip=0.0.0.0 --port=8888 --no-browser
+      --ServerApp.token='' --ServerApp.password='' --ServerApp.root_dir=/workspace
+    environment:
+      SPARK_LOCAL_HOSTNAME: jupyter
+      # Para que los notebooks (kernel de Python) encuentren pyspark; spark-submit lo agrega solo
+      PYTHONPATH: /opt/spark/python:/opt/spark/python/lib/py4j-0.10.9.7-src.zip
+      KAFKA_BOOTSTRAP: kafka:9092
+      KAFKA_TOPIC: ${KAFKA_TOPIC:-iot-sensores}
+    ports: ["8888:8888", "4040:4040"]
+    volumes:
+      - ./:/workspace
+      - ./config/spark/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+      - ./config/spark/log4j2.properties:/opt/spark/conf/log4j2.properties:ro
+      - spark-events:/opt/spark/spark-events
+    mem_limit: 2g
+    depends_on:
+      spark-master: { condition: service_healthy }
+      namenode: { condition: service_healthy }
+      kafka: { condition: service_healthy }
+
+networks:
+  gdm-net:
+    name: gdm-net
+
+volumes:
+  hdfs-namenode:
+  hdfs-datanode1:
+  hdfs-datanode2:
+  kafka-data:
+  spark-events:

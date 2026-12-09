@@ -1,0 +1,7 @@
+Publicando en iot-sensores (kafka:9092) a 1000.0 ev/s. Ctrl+C para parar.
+[    10 s] enviados=10001 tasa real=1000.1 ev/s
+[    20 s] enviados=20001 tasa real=1000.0 ev/s
+[    30 s] enviados=30003 tasa real=1000.1 ev/s
+[    40 s] enviados=40004 tasa real=1000.1 ev/s
+[    50 s] enviados=50005 tasa real=1000.1 ev/s
+Resumen: {"enviados": 60005, "faltantes": 599, "invalidos": 1170, "duplicados": 1175, "tardios": 1227}

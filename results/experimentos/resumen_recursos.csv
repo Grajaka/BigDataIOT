@@ -1,0 +1,6 @@
+escenario,rol,cpu_prom_pct,cpu_max_pct,mem_max_mib
+A,spark-worker-1,136.2,204.7,1270.8
+B,spark-worker-1,112.8,202.8,1075.2
+B,spark-worker-2,107.0,201.6,1034.2
+C,spark-worker-1,144.6,215.4,1605.6
+C,spark-worker-2,147.0,203.6,1517.6

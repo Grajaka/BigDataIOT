@@ -1,0 +1,507 @@
+# Ingesta historico_5000000 - 2026-12-06 16:46:24
+
+## Tamaño local: 463340494 bytes, filas (con encabezado): 5100001
+
+## Estructura HDFS
+drwxr-xr-x   - hadoop supergroup          0 2026-12-06 14:35 /datos/processed
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:36 /datos/processed/sensores
+-rw-r--r--   2 spark  supergroup          0 2026-12-06 14:36 /datos/processed/sensores/_SUCCESS
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-01
+-rw-r--r--   2 spark  supergroup     944413 2026-12-06 14:36 /datos/processed/sensores/fecha=2026-11-01/part-00005-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-02
+-rw-r--r--   2 spark  supergroup     942744 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-02/part-00002-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-03
+-rw-r--r--   2 spark  supergroup     948345 2026-12-06 14:36 /datos/processed/sensores/fecha=2026-11-03/part-00004-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-04
+-rw-r--r--   2 spark  supergroup     946952 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-04/part-00002-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-05
+-rw-r--r--   2 spark  supergroup     946296 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-05/part-00002-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-06
+-rw-r--r--   2 spark  supergroup     949548 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-06/part-00002-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-07
+-rw-r--r--   2 spark  supergroup     947947 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-07/part-00003-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-08
+-rw-r--r--   2 spark  supergroup     952222 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-08/part-00000-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-09
+-rw-r--r--   2 spark  supergroup     944317 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-09/part-00003-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-10
+-rw-r--r--   2 spark  supergroup     949053 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-10/part-00001-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-11
+-rw-r--r--   2 spark  supergroup     946768 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-11/part-00001-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-12
+-rw-r--r--   2 spark  supergroup     954825 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-12/part-00001-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-13
+-rw-r--r--   2 spark  supergroup     957267 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-13/part-00001-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-14
+-rw-r--r--   2 spark  supergroup     952370 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-14/part-00000-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:36 /datos/processed/sensores/fecha=2026-11-15
+-rw-r--r--   2 spark  supergroup     964043 2026-12-06 14:36 /datos/processed/sensores/fecha=2026-11-15/part-00005-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:36 /datos/processed/sensores/fecha=2026-11-16
+-rw-r--r--   2 spark  supergroup     956898 2026-12-06 14:36 /datos/processed/sensores/fecha=2026-11-16/part-00004-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:36 /datos/processed/sensores/fecha=2026-11-17
+-rw-r--r--   2 spark  supergroup     957758 2026-12-06 14:36 /datos/processed/sensores/fecha=2026-11-17/part-00004-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-18
+-rw-r--r--   2 spark  supergroup     959737 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-18/part-00000-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:36 /datos/processed/sensores/fecha=2026-11-19
+-rw-r--r--   2 spark  supergroup     954333 2026-12-06 14:36 /datos/processed/sensores/fecha=2026-11-19/part-00005-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-20
+-rw-r--r--   2 spark  supergroup     957293 2026-12-06 14:36 /datos/processed/sensores/fecha=2026-11-20/part-00002-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-21
+-rw-r--r--   2 spark  supergroup     952848 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-21/part-00003-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:36 /datos/processed/sensores/fecha=2026-11-22
+-rw-r--r--   2 spark  supergroup     963036 2026-12-06 14:36 /datos/processed/sensores/fecha=2026-11-22/part-00004-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-23
+-rw-r--r--   2 spark  supergroup     959403 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-23/part-00001-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-24
+-rw-r--r--   2 spark  supergroup     962371 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-24/part-00000-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:36 /datos/processed/sensores/fecha=2026-11-25
+-rw-r--r--   2 spark  supergroup     957826 2026-12-06 14:36 /datos/processed/sensores/fecha=2026-11-25/part-00005-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:36 /datos/processed/sensores/fecha=2026-11-26
+-rw-r--r--   2 spark  supergroup     965751 2026-12-06 14:36 /datos/processed/sensores/fecha=2026-11-26/part-00002-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:36 /datos/processed/sensores/fecha=2026-11-27
+-rw-r--r--   2 spark  supergroup     969965 2026-12-06 14:36 /datos/processed/sensores/fecha=2026-11-27/part-00005-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-28
+-rw-r--r--   2 spark  supergroup     965015 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-28/part-00001-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-29
+-rw-r--r--   2 spark  supergroup     957812 2026-12-06 14:35 /datos/processed/sensores/fecha=2026-11-29/part-00000-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:36 /datos/processed/sensores/fecha=2026-11-30
+-rw-r--r--   2 spark  supergroup     971122 2026-12-06 14:36 /datos/processed/sensores/fecha=2026-11-30/part-00004-d9266368-1272-4652-89c0-47bf00f91434.c000.snappy.parquet
+drwxr-xr-x   - hadoop supergroup          0 2026-12-06 21:46 /datos/raw
+-rw-r--r--   2 hadoop supergroup   92651007 2026-12-06 04:26 /datos/raw/historico.csv
+-rw-r--r--   2 hadoop supergroup  463340494 2026-12-06 21:46 /datos/raw/historico_5000000.csv
+-rw-r--r--   2 hadoop supergroup        601 2026-12-06 21:46 /datos/raw/historico_5000000_resumen.json
+-rw-r--r--   2 hadoop supergroup        590 2026-12-06 04:26 /datos/raw/historico_resumen.json
+drwxr-xr-x   - hadoop supergroup          0 2026-12-06 14:36 /datos/rejected
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:36 /datos/rejected/sensores
+-rw-r--r--   2 spark  supergroup          0 2026-12-06 14:36 /datos/rejected/sensores/_SUCCESS
+-rw-r--r--   2 spark  supergroup    1053026 2026-12-06 14:36 /datos/rejected/sensores/part-00000-7755f516-4c1b-4410-b4a3-59d6c295422e-c000.snappy.parquet
+drwxr-xr-x   - hadoop supergroup          0 2026-12-06 04:26 /datos/results
+drwxr-xr-x   - hadoop supergroup          0 2026-12-06 19:40 /datos/results/batch
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:36 /datos/results/batch/afectados_por_regla
+-rw-r--r--   2 spark  supergroup          0 2026-12-06 14:36 /datos/results/batch/afectados_por_regla/_SUCCESS
+-rw-r--r--   2 spark  supergroup       1102 2026-12-06 14:36 /datos/results/batch/afectados_por_regla/part-00000-993341d8-ee89-4a53-95d5-bec76530cee9-c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:36 /datos/results/batch/clima_region_dia
+-rw-r--r--   2 spark  supergroup          0 2026-12-06 14:36 /datos/results/batch/clima_region_dia/_SUCCESS
+-rw-r--r--   2 spark  supergroup       6683 2026-12-06 14:36 /datos/results/batch/clima_region_dia/part-00000-d7fb5c9b-211c-4e5c-a2be-54323f780950-c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 19:40 /datos/results/batch/criticos_rdd
+-rw-r--r--   2 spark  supergroup          0 2026-12-06 19:40 /datos/results/batch/criticos_rdd/_SUCCESS
+-rw-r--r--   2 spark  supergroup       4701 2026-12-06 19:40 /datos/results/batch/criticos_rdd/part-00000-9d711595-c3df-41b7-bde4-66b8b6528f40-c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:36 /datos/results/batch/criticos_region_dia
+-rw-r--r--   2 spark  supergroup          0 2026-12-06 14:36 /datos/results/batch/criticos_region_dia/_SUCCESS
+-rw-r--r--   2 spark  supergroup       4637 2026-12-06 14:36 /datos/results/batch/criticos_region_dia/part-00000-3d3c92c6-1e65-4b91-8728-c8a5a7a00030-c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:36 /datos/results/batch/invalidas_por_region
+-rw-r--r--   2 spark  supergroup          0 2026-12-06 14:36 /datos/results/batch/invalidas_por_region/_SUCCESS
+-rw-r--r--   2 spark  supergroup        904 2026-12-06 14:36 /datos/results/batch/invalidas_por_region/part-00000-10b52e09-b205-44a8-95fb-79081dcc5acc-c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:36 /datos/results/batch/resumen_ejecucion
+-rw-r--r--   2 spark  supergroup          0 2026-12-06 14:36 /datos/results/batch/resumen_ejecucion/_SUCCESS
+-rw-r--r--   2 spark  supergroup        166 2026-12-06 14:36 /datos/results/batch/resumen_ejecucion/part-00000-e90e9e55-ac16-4c01-ada6-e8d13b1a498e-c000.json
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 19:39 /datos/results/batch/temp_promedio_rdd
+-rw-r--r--   2 spark  supergroup          0 2026-12-06 19:39 /datos/results/batch/temp_promedio_rdd/_SUCCESS
+-rw-r--r--   2 spark  supergroup       4095 2026-12-06 19:39 /datos/results/batch/temp_promedio_rdd/part-00000-7e05e4ee-8c98-4153-b2bd-d292b3a210ce-c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 14:36 /datos/results/batch/validas_por_dispositivo
+-rw-r--r--   2 spark  supergroup          0 2026-12-06 14:36 /datos/results/batch/validas_por_dispositivo/_SUCCESS
+-rw-r--r--   2 spark  supergroup       4525 2026-12-06 14:36 /datos/results/batch/validas_por_dispositivo/part-00000-08fbd21a-f641-400b-b9f4-6ded699bfda2-c000.snappy.parquet
+drwxr-xr-x   - hadoop supergroup          0 2026-12-06 21:14 /datos/results/streaming
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 21:18 /datos/results/streaming/alertas
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 21:18 /datos/results/streaming/alertas/_spark_metadata
+-rw-r--r--   2 spark  supergroup       2990 2026-12-06 21:15 /datos/results/streaming/alertas/_spark_metadata/0
+-rw-r--r--   2 spark  supergroup       2990 2026-12-06 21:15 /datos/results/streaming/alertas/_spark_metadata/1
+-rw-r--r--   2 spark  supergroup       2990 2026-12-06 21:16 /datos/results/streaming/alertas/_spark_metadata/10
+-rw-r--r--   2 spark  supergroup       2990 2026-12-06 21:16 /datos/results/streaming/alertas/_spark_metadata/11
+-rw-r--r--   2 spark  supergroup       2990 2026-12-06 21:16 /datos/results/streaming/alertas/_spark_metadata/12
+-rw-r--r--   2 spark  supergroup       2990 2026-12-06 21:17 /datos/results/streaming/alertas/_spark_metadata/13
+-rw-r--r--   2 spark  supergroup       2990 2026-12-06 21:17 /datos/results/streaming/alertas/_spark_metadata/14
+-rw-r--r--   2 spark  supergroup       2990 2026-12-06 21:17 /datos/results/streaming/alertas/_spark_metadata/15
+-rw-r--r--   2 spark  supergroup       2990 2026-12-06 21:17 /datos/results/streaming/alertas/_spark_metadata/16
+-rw-r--r--   2 spark  supergroup       2990 2026-12-06 21:17 /datos/results/streaming/alertas/_spark_metadata/17
+-rw-r--r--   2 spark  supergroup       2990 2026-12-06 21:17 /datos/results/streaming/alertas/_spark_metadata/18
+-rw-r--r--   2 spark  supergroup      59513 2026-12-06 21:18 /datos/results/streaming/alertas/_spark_metadata/19.compact
+-rw-r--r--   2 spark  supergroup       2990 2026-12-06 21:15 /datos/results/streaming/alertas/_spark_metadata/2
+-rw-r--r--   2 spark  supergroup       2990 2026-12-06 21:18 /datos/results/streaming/alertas/_spark_metadata/20
+-rw-r--r--   2 spark  supergroup        251 2026-12-06 21:18 /datos/results/streaming/alertas/_spark_metadata/21
+-rw-r--r--   2 spark  supergroup       2990 2026-12-06 21:15 /datos/results/streaming/alertas/_spark_metadata/3
+-rw-r--r--   2 spark  supergroup       2990 2026-12-06 21:15 /datos/results/streaming/alertas/_spark_metadata/4
+-rw-r--r--   2 spark  supergroup       2990 2026-12-06 21:15 /datos/results/streaming/alertas/_spark_metadata/5
+-rw-r--r--   2 spark  supergroup       2990 2026-12-06 21:15 /datos/results/streaming/alertas/_spark_metadata/6
+-rw-r--r--   2 spark  supergroup       2741 2026-12-06 21:16 /datos/results/streaming/alertas/_spark_metadata/7
+-rw-r--r--   2 spark  supergroup       2990 2026-12-06 21:16 /datos/results/streaming/alertas/_spark_metadata/8
+-rw-r--r--   2 spark  supergroup      29633 2026-12-06 21:16 /datos/results/streaming/alertas/_spark_metadata/9.compact
+-rw-r--r--   2 spark  supergroup       3489 2026-12-06 21:18 /datos/results/streaming/alertas/part-00000-0350e54e-cd8c-4854-8680-530ff9edb43e-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3376 2026-12-06 21:15 /datos/results/streaming/alertas/part-00000-1456e051-e651-44d5-8277-3ef5eb89d6dc-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3562 2026-12-06 21:17 /datos/results/streaming/alertas/part-00000-1e311ba5-bd78-4aa5-9f1b-17bfb6f06351-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3268 2026-12-06 21:16 /datos/results/streaming/alertas/part-00000-3fbbc2fd-6e47-44db-b65a-29acdf350012-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       2985 2026-12-06 21:15 /datos/results/streaming/alertas/part-00000-45815757-c4d2-4f2b-a4c5-1df42d979b99-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       1143 2026-12-06 21:18 /datos/results/streaming/alertas/part-00000-654e1b2d-d101-4689-86c6-02a3851cda83-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3274 2026-12-06 21:15 /datos/results/streaming/alertas/part-00000-80004a3f-19fd-49b8-bfdd-beec7f3daab9-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3178 2026-12-06 21:17 /datos/results/streaming/alertas/part-00000-81a789fe-4a87-4056-b411-74e303420d21-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3021 2026-12-06 21:15 /datos/results/streaming/alertas/part-00000-ab449ec0-d5a0-4bd9-a89b-e0886623bcee-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3427 2026-12-06 21:16 /datos/results/streaming/alertas/part-00000-ac438588-a40f-4612-b356-8ce376c943e9-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3193 2026-12-06 21:17 /datos/results/streaming/alertas/part-00000-b608c253-b866-464b-ab6f-d1debeaf734f-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3356 2026-12-06 21:16 /datos/results/streaming/alertas/part-00000-b8a1e690-7434-4813-a5ab-ccb7410a5777-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3350 2026-12-06 21:18 /datos/results/streaming/alertas/part-00000-bfe440c6-3d20-4397-9fbc-b58129faba95-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3175 2026-12-06 21:15 /datos/results/streaming/alertas/part-00000-c00729f4-0826-47e6-bd1f-2ff01450d1d3-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3408 2026-12-06 21:17 /datos/results/streaming/alertas/part-00000-d63e0ca7-2741-4aca-b464-d3a83c7310a6-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3118 2026-12-06 21:17 /datos/results/streaming/alertas/part-00000-d6cbd72f-7e45-4414-a1b2-3863189375be-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3278 2026-12-06 21:16 /datos/results/streaming/alertas/part-00000-de7f2abf-ec9e-4200-9607-5f1d819cdadc-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3184 2026-12-06 21:16 /datos/results/streaming/alertas/part-00000-e0a8be48-959a-4086-969b-0b1418590806-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3352 2026-12-06 21:15 /datos/results/streaming/alertas/part-00000-e0ee6a9c-8989-4777-b4e6-ff7ae706b7ea-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3321 2026-12-06 21:16 /datos/results/streaming/alertas/part-00000-e97139e9-8e1c-4126-acb8-718ee521b577-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3378 2026-12-06 21:15 /datos/results/streaming/alertas/part-00000-f23cbc86-84cc-44d5-812c-e4c8a5a9bd32-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3091 2026-12-06 21:17 /datos/results/streaming/alertas/part-00000-f30c07d7-f238-4518-9f32-aa2e1db2fbe6-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3374 2026-12-06 21:18 /datos/results/streaming/alertas/part-00001-0899eb04-f36a-4d3d-b2e2-e04e0adccbd9-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3159 2026-12-06 21:16 /datos/results/streaming/alertas/part-00001-1043ca97-691b-4fef-9154-b0be8a6eb33c-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3427 2026-12-06 21:16 /datos/results/streaming/alertas/part-00001-1b389e41-8e3b-405b-a3aa-7f697587e0f8-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3261 2026-12-06 21:17 /datos/results/streaming/alertas/part-00001-1f74c60c-8323-45b7-98c9-3d4bd5ecaa04-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3079 2026-12-06 21:15 /datos/results/streaming/alertas/part-00001-278836da-ccad-4159-bbd0-17eb5805e147-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3157 2026-12-06 21:15 /datos/results/streaming/alertas/part-00001-2a406929-74c7-4993-aef3-917bcf12e27c-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3124 2026-12-06 21:17 /datos/results/streaming/alertas/part-00001-46d4beeb-e03f-4e72-992c-3c1a89a6010e-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3048 2026-12-06 21:15 /datos/results/streaming/alertas/part-00001-57c6c03f-d8e3-40ad-bfd3-0cf79fc9fefc-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3266 2026-12-06 21:17 /datos/results/streaming/alertas/part-00001-86461744-7fc5-4dc0-a5e8-a5f46d1fed81-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3404 2026-12-06 21:16 /datos/results/streaming/alertas/part-00001-864c4a80-24d7-4cc5-b8e2-3c76e3c9f9c3-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3142 2026-12-06 21:18 /datos/results/streaming/alertas/part-00001-8df55d95-542e-43f4-b38b-52acf1dad0ae-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3460 2026-12-06 21:16 /datos/results/streaming/alertas/part-00001-930243e3-d877-4230-a580-74a1d1395366-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3121 2026-12-06 21:15 /datos/results/streaming/alertas/part-00001-96e11679-bf92-49e9-8e3b-8e43310d4af0-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3496 2026-12-06 21:15 /datos/results/streaming/alertas/part-00001-b667afff-9bc4-4bbf-9423-d315f8958db3-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3174 2026-12-06 21:17 /datos/results/streaming/alertas/part-00001-ce06a923-d7e9-40e8-82c2-3cb3a93e9cbd-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3146 2026-12-06 21:17 /datos/results/streaming/alertas/part-00001-d7310691-3663-444e-b990-ac8ce61828d9-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3289 2026-12-06 21:15 /datos/results/streaming/alertas/part-00001-d9617ff5-84b3-457e-94b5-f90b8656677f-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3340 2026-12-06 21:17 /datos/results/streaming/alertas/part-00001-e26b32d3-f210-4d70-b3d6-8a5dd1433128-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3041 2026-12-06 21:16 /datos/results/streaming/alertas/part-00001-e480b9f1-17ca-4585-a71f-4c5d2b75d4dd-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3353 2026-12-06 21:16 /datos/results/streaming/alertas/part-00001-e4caadc6-6cb6-4f0a-8e4c-136b946500ee-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3355 2026-12-06 21:15 /datos/results/streaming/alertas/part-00001-eda6113a-4ba2-49e3-90ae-d106c4bec0f2-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3253 2026-12-06 21:17 /datos/results/streaming/alertas/part-00002-1654a190-2ff9-4247-bd15-2c539b993db0-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3533 2026-12-06 21:15 /datos/results/streaming/alertas/part-00002-1e653bf5-c6cb-434e-be50-84a9e3bbff4c-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3137 2026-12-06 21:16 /datos/results/streaming/alertas/part-00002-257c71f0-3cc0-4e52-8217-0ec40592f7aa-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3173 2026-12-06 21:15 /datos/results/streaming/alertas/part-00002-2821e2ce-b151-4027-bebc-f55ba3929f09-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3087 2026-12-06 21:15 /datos/results/streaming/alertas/part-00002-4d73edb8-7592-4c70-8f0a-af01040aac66-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3255 2026-12-06 21:18 /datos/results/streaming/alertas/part-00002-6009bb7c-b374-4320-95e1-45bcca4e7a62-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3193 2026-12-06 21:16 /datos/results/streaming/alertas/part-00002-64bb485f-f2f5-4c39-9e51-6d975d76cfc4-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3207 2026-12-06 21:18 /datos/results/streaming/alertas/part-00002-6f7a0990-458e-4daa-816d-c5167f72d5e8-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3108 2026-12-06 21:17 /datos/results/streaming/alertas/part-00002-78f461f6-1bc9-4d0e-9b33-206367ad6d9c-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3193 2026-12-06 21:15 /datos/results/streaming/alertas/part-00002-7909c270-9bb5-4eee-ab63-d24bdae9d581-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3102 2026-12-06 21:16 /datos/results/streaming/alertas/part-00002-82b0bbce-7a4a-4d5a-8bd3-75733a07fead-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3588 2026-12-06 21:17 /datos/results/streaming/alertas/part-00002-851722c6-7734-4e0b-8d21-06c00488ccbd-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3176 2026-12-06 21:15 /datos/results/streaming/alertas/part-00002-88f5651a-9256-4a3d-aabf-4569905d1b9c-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3275 2026-12-06 21:15 /datos/results/streaming/alertas/part-00002-89f5d23c-4f04-49f3-9141-0ec097fcf4a0-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3263 2026-12-06 21:16 /datos/results/streaming/alertas/part-00002-8ce809e4-e36c-4820-a412-0abd71d2e6da-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3550 2026-12-06 21:17 /datos/results/streaming/alertas/part-00002-9cd188a7-b493-451e-82f7-77a9c2cb0eaa-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3007 2026-12-06 21:17 /datos/results/streaming/alertas/part-00002-b10f3b50-2350-42c2-9a67-04c458d6d08e-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3113 2026-12-06 21:16 /datos/results/streaming/alertas/part-00002-b84d6fb3-1ea9-4efc-af91-b7af71fbf3bd-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3230 2026-12-06 21:17 /datos/results/streaming/alertas/part-00002-bbe60950-1631-484a-8f73-65da8e8555b2-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3179 2026-12-06 21:15 /datos/results/streaming/alertas/part-00002-c7714f41-2040-4ccd-9c88-40f424897db7-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3463 2026-12-06 21:16 /datos/results/streaming/alertas/part-00002-e4b61147-f19a-4242-89e9-0bdda9454057-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3277 2026-12-06 21:15 /datos/results/streaming/alertas/part-00003-0544c8b0-bc19-42dd-9cce-fd703d4a9985-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3433 2026-12-06 21:16 /datos/results/streaming/alertas/part-00003-07901565-61b6-4fda-a3e1-a03ccb33c585-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3100 2026-12-06 21:16 /datos/results/streaming/alertas/part-00003-0b3544da-73ae-4c6a-aaf0-339a4358cbbb-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3020 2026-12-06 21:16 /datos/results/streaming/alertas/part-00003-0c9066f2-4553-434a-bfd1-aef9146a6010-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3267 2026-12-06 21:17 /datos/results/streaming/alertas/part-00003-0e7e1bf7-27be-49c9-9475-d17ac55fc7c2-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3008 2026-12-06 21:15 /datos/results/streaming/alertas/part-00003-1f98873f-fb88-4229-a42b-40e6c999fb49-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3016 2026-12-06 21:16 /datos/results/streaming/alertas/part-00003-22dad09a-46b5-4d19-9eb4-f2619b411671-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3138 2026-12-06 21:17 /datos/results/streaming/alertas/part-00003-5fa4d506-0d60-41a5-999e-f552b5c7ee62-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3561 2026-12-06 21:15 /datos/results/streaming/alertas/part-00003-8304496d-ab4c-43ed-8bff-992190303d97-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3020 2026-12-06 21:18 /datos/results/streaming/alertas/part-00003-88357e9b-4a9c-41e9-b71b-12614cfa42a7-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3008 2026-12-06 21:17 /datos/results/streaming/alertas/part-00003-903133ec-630e-4479-ba96-780cf36b0767-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3133 2026-12-06 21:15 /datos/results/streaming/alertas/part-00003-a3e981bf-98ad-4125-add3-0375a2798ec0-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3129 2026-12-06 21:18 /datos/results/streaming/alertas/part-00003-bd8a631c-e1c9-44dc-9f2b-3e9d3eaedbf3-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3310 2026-12-06 21:17 /datos/results/streaming/alertas/part-00003-bec4d1c3-dccf-4824-81d9-c5bb5e9d5b66-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3193 2026-12-06 21:17 /datos/results/streaming/alertas/part-00003-c3bba022-521f-45cd-b2e9-3f75b91e45c8-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3386 2026-12-06 21:15 /datos/results/streaming/alertas/part-00003-c58f7b35-9452-4e9b-976c-6b866193548b-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3129 2026-12-06 21:15 /datos/results/streaming/alertas/part-00003-caf4c12d-9877-4536-a360-4e9b27737597-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3412 2026-12-06 21:17 /datos/results/streaming/alertas/part-00003-d5c20be3-cad1-46ac-a624-6615c8c8f107-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3448 2026-12-06 21:16 /datos/results/streaming/alertas/part-00003-db7b1b84-9a50-4ee7-9daf-2ef5c108ca18-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3395 2026-12-06 21:16 /datos/results/streaming/alertas/part-00003-e59d2e4a-7a7f-4193-aa7b-5d58ce4cc368-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3232 2026-12-06 21:15 /datos/results/streaming/alertas/part-00003-fdb30609-882f-4951-952b-6d6a4d278902-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3366 2026-12-06 21:17 /datos/results/streaming/alertas/part-00004-07db529f-9f00-459a-8f0b-9c6a7b0432ad-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3265 2026-12-06 21:17 /datos/results/streaming/alertas/part-00004-15c1e289-b8af-4b49-8442-938fc09251d5-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3273 2026-12-06 21:16 /datos/results/streaming/alertas/part-00004-1b293316-4185-426a-a50e-f4f3c967eae8-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3204 2026-12-06 21:15 /datos/results/streaming/alertas/part-00004-218d65fc-dd13-4cb2-b21d-a190cc411c13-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3342 2026-12-06 21:16 /datos/results/streaming/alertas/part-00004-276141f7-13c4-405c-8d34-3c381993d26c-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3495 2026-12-06 21:18 /datos/results/streaming/alertas/part-00004-2acbec09-c789-467d-9845-2b455c435d95-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3577 2026-12-06 21:15 /datos/results/streaming/alertas/part-00004-4c81f572-3e97-43fd-b7fa-9a513148c09f-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3279 2026-12-06 21:16 /datos/results/streaming/alertas/part-00004-729fddcd-7543-4a58-9757-196c72f2ea1d-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3377 2026-12-06 21:15 /datos/results/streaming/alertas/part-00004-95c99161-bcbe-4391-a5ca-753104536264-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3329 2026-12-06 21:17 /datos/results/streaming/alertas/part-00004-9e41a0c1-7474-4780-a9af-d06e948c41fc-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3112 2026-12-06 21:17 /datos/results/streaming/alertas/part-00004-9ea1da9f-d5a0-4996-943a-3c528fed727d-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3014 2026-12-06 21:15 /datos/results/streaming/alertas/part-00004-a875cb70-27f5-4259-ad78-767f6860a1fd-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3378 2026-12-06 21:17 /datos/results/streaming/alertas/part-00004-ae427619-9349-4214-a103-465f5ddaa2a9-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3118 2026-12-06 21:16 /datos/results/streaming/alertas/part-00004-afa6b996-e022-4868-b09a-47009aacde2d-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3114 2026-12-06 21:16 /datos/results/streaming/alertas/part-00004-b3383e67-7c83-4939-852f-3d1e3f8777e3-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3303 2026-12-06 21:17 /datos/results/streaming/alertas/part-00004-cd4867bc-0225-4c21-8eb5-7096e08106d9-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3005 2026-12-06 21:15 /datos/results/streaming/alertas/part-00004-ce75a1a6-a55f-42d3-ba8a-a22ab3a839f7-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3121 2026-12-06 21:16 /datos/results/streaming/alertas/part-00004-e39e608c-e39c-4204-986b-2e6af7293b40-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3156 2026-12-06 21:15 /datos/results/streaming/alertas/part-00004-eddeebc8-ce0d-4827-9e46-251dc7667d7e-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3147 2026-12-06 21:15 /datos/results/streaming/alertas/part-00004-f16870f9-4d84-4637-9d68-ab825820f785-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3325 2026-12-06 21:18 /datos/results/streaming/alertas/part-00004-f4dcd946-f5b9-4e96-8b87-7dfb85ed3075-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3350 2026-12-06 21:16 /datos/results/streaming/alertas/part-00005-0be74715-7311-43fa-9621-85820db44339-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3176 2026-12-06 21:16 /datos/results/streaming/alertas/part-00005-1000b6a1-6c90-4d33-aa75-ea75ea467524-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3040 2026-12-06 21:15 /datos/results/streaming/alertas/part-00005-2d6a983b-afe5-4e78-93c9-87deb42d39d6-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3334 2026-12-06 21:17 /datos/results/streaming/alertas/part-00005-320aa987-bb6e-4b1f-ba6c-a16534101960-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3081 2026-12-06 21:17 /datos/results/streaming/alertas/part-00005-3589c9ce-7e01-4bde-8328-7c96fab9ba51-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3461 2026-12-06 21:17 /datos/results/streaming/alertas/part-00005-4f5ddcc8-706c-4bd5-a775-b11ce5534de2-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3225 2026-12-06 21:18 /datos/results/streaming/alertas/part-00005-5b7293c6-6248-40d5-9334-2cf7ba992f83-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3371 2026-12-06 21:16 /datos/results/streaming/alertas/part-00005-713b2c52-4640-458b-b7d5-fdddf5751bff-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3285 2026-12-06 21:17 /datos/results/streaming/alertas/part-00005-7145d259-98ad-4482-9a3d-be3451c5de63-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3396 2026-12-06 21:15 /datos/results/streaming/alertas/part-00005-9ba8ffba-062e-407f-9dea-e1931f4e1476-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3067 2026-12-06 21:16 /datos/results/streaming/alertas/part-00005-bbfc370e-8f69-48c4-8f6f-610613bf1f9d-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3065 2026-12-06 21:15 /datos/results/streaming/alertas/part-00005-c224dc1f-78ac-463a-8776-03073ff3b671-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3115 2026-12-06 21:15 /datos/results/streaming/alertas/part-00005-cc462c59-1d11-4df1-a020-f1499ad3560e-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3353 2026-12-06 21:15 /datos/results/streaming/alertas/part-00005-d29254e7-dba6-4305-8094-4aca5e8b126e-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3465 2026-12-06 21:17 /datos/results/streaming/alertas/part-00005-d6c258ff-be7c-4203-9304-853dd2059b02-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3570 2026-12-06 21:15 /datos/results/streaming/alertas/part-00005-e33171c4-8619-49d5-8a9d-8148b34a8fea-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3116 2026-12-06 21:15 /datos/results/streaming/alertas/part-00005-e6585507-0089-4be2-9ae1-eeb0eeb86239-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3313 2026-12-06 21:17 /datos/results/streaming/alertas/part-00005-f24533f6-2b3d-48f3-a7ac-0b7af876ea79-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3475 2026-12-06 21:18 /datos/results/streaming/alertas/part-00005-f4fb742c-6f9d-4738-8ef0-b8a12bcaa264-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3321 2026-12-06 21:16 /datos/results/streaming/alertas/part-00005-f9886266-5bd5-4327-b905-fcf9d613890a-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3313 2026-12-06 21:16 /datos/results/streaming/alertas/part-00005-fe41657d-b3ae-4107-97f9-dd2c97fe0a7e-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3231 2026-12-06 21:17 /datos/results/streaming/alertas/part-00006-3423968c-1995-42e9-bd12-badf824ff9cd-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3300 2026-12-06 21:15 /datos/results/streaming/alertas/part-00006-38f81bd5-0360-4619-b89d-6ee21a1ba221-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3142 2026-12-06 21:17 /datos/results/streaming/alertas/part-00006-47fe3faa-7d6c-4467-a62c-f18639a50c55-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3180 2026-12-06 21:16 /datos/results/streaming/alertas/part-00006-61865576-1d4f-42c4-ae68-9afd7c318e87-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3341 2026-12-06 21:15 /datos/results/streaming/alertas/part-00006-6b03c1e8-3a92-4cca-b795-076143a08ce2-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3508 2026-12-06 21:15 /datos/results/streaming/alertas/part-00006-6f6aaa9b-ba8d-4a5f-b735-06e683211553-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3352 2026-12-06 21:15 /datos/results/streaming/alertas/part-00006-85dae8b1-494d-4ec8-96a3-96bb2558114b-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3342 2026-12-06 21:16 /datos/results/streaming/alertas/part-00006-b429e35c-dc21-4791-8f59-e6979485ed92-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3320 2026-12-06 21:17 /datos/results/streaming/alertas/part-00006-b7314094-a021-44a2-8af4-b55da71e126e-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3357 2026-12-06 21:17 /datos/results/streaming/alertas/part-00006-bac9b666-4c84-4a30-add5-0873957170ed-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3119 2026-12-06 21:18 /datos/results/streaming/alertas/part-00006-c01a0e91-0263-4cb1-92cf-b4edcf86a39e-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3264 2026-12-06 21:18 /datos/results/streaming/alertas/part-00006-c0376959-8cca-4c10-9330-6c50dad9b08b-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3112 2026-12-06 21:16 /datos/results/streaming/alertas/part-00006-c6970b25-82b8-4e64-a69b-242131873c2a-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3137 2026-12-06 21:16 /datos/results/streaming/alertas/part-00006-c882d2fb-018c-41f8-952d-eb084adda09b-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3421 2026-12-06 21:17 /datos/results/streaming/alertas/part-00006-d0b3d08f-11ac-4d5a-91e0-01debbcbe604-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3196 2026-12-06 21:16 /datos/results/streaming/alertas/part-00006-d9a9dc6a-e5d2-4767-ab89-9e28e405bf96-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3328 2026-12-06 21:15 /datos/results/streaming/alertas/part-00006-db0a4100-0b3f-487c-934a-59576ee768ed-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3496 2026-12-06 21:16 /datos/results/streaming/alertas/part-00006-dd7420de-194a-415b-8145-584727d2878f-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3068 2026-12-06 21:15 /datos/results/streaming/alertas/part-00006-e3a26aa0-0112-43e1-906b-b723eb7ac67f-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3255 2026-12-06 21:15 /datos/results/streaming/alertas/part-00006-ec358d46-0416-46d1-a8db-3179d7435af5-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3360 2026-12-06 21:17 /datos/results/streaming/alertas/part-00006-f7b1909a-744c-47c5-9a80-02526b499d6b-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3394 2026-12-06 21:15 /datos/results/streaming/alertas/part-00007-02cb4a41-358e-4500-80b6-bc26324c1aa3-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3430 2026-12-06 21:18 /datos/results/streaming/alertas/part-00007-044f1d56-6c46-4e03-a108-3fee4fbd1494-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3404 2026-12-06 21:16 /datos/results/streaming/alertas/part-00007-140ca004-814e-402a-8531-04004d3947d0-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3187 2026-12-06 21:17 /datos/results/streaming/alertas/part-00007-1a338521-9da6-4536-8b90-4b8a927725e2-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3196 2026-12-06 21:15 /datos/results/streaming/alertas/part-00007-26413c63-925e-477c-842b-1bbfa9f9cead-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3592 2026-12-06 21:15 /datos/results/streaming/alertas/part-00007-4149159c-8b7e-4cf1-a142-7e5672324cc2-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3276 2026-12-06 21:16 /datos/results/streaming/alertas/part-00007-47ac9459-c881-448b-943d-d3faaa897b3d-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3027 2026-12-06 21:17 /datos/results/streaming/alertas/part-00007-4d04d184-bc73-40d9-a072-fe32a29432ba-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3020 2026-12-06 21:15 /datos/results/streaming/alertas/part-00007-5dde28a8-b8e4-40b9-9d31-0d99ef001826-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3174 2026-12-06 21:15 /datos/results/streaming/alertas/part-00007-a433a2b0-b2d9-4405-8844-f81ce19ca77c-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3649 2026-12-06 21:17 /datos/results/streaming/alertas/part-00007-a4901694-7cad-448b-b015-c0f31dea3cf9-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3345 2026-12-06 21:16 /datos/results/streaming/alertas/part-00007-a75f301c-4730-43c9-b552-6e1b9a42086d-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3034 2026-12-06 21:17 /datos/results/streaming/alertas/part-00007-b7660c8c-05a4-4fc8-a9d4-cb7e2c8c47e6-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3262 2026-12-06 21:18 /datos/results/streaming/alertas/part-00007-c618db84-d099-4c95-a758-2d12f3a6d8bd-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3275 2026-12-06 21:15 /datos/results/streaming/alertas/part-00007-d4eb62e0-707d-40ad-8cfe-512d988f03bb-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3310 2026-12-06 21:16 /datos/results/streaming/alertas/part-00007-d7a5e936-1709-406d-a5f2-e476562775cf-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3201 2026-12-06 21:17 /datos/results/streaming/alertas/part-00007-da3e76d9-67f6-4c79-bdd0-fc4a88d58be8-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3184 2026-12-06 21:16 /datos/results/streaming/alertas/part-00007-e5d42c92-1ff5-4c6a-ad90-bafee52dbddb-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3138 2026-12-06 21:16 /datos/results/streaming/alertas/part-00007-f3f88544-05db-4ca7-90a2-56740c1cecea-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3465 2026-12-06 21:15 /datos/results/streaming/alertas/part-00007-f9729464-0702-4186-ba23-aa88764864df-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3144 2026-12-06 21:17 /datos/results/streaming/alertas/part-00007-fe27899c-7ab6-410a-826d-68f82605f99d-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3403 2026-12-06 21:17 /datos/results/streaming/alertas/part-00008-09ae1ecd-8b79-4a28-a10e-20110e8e187e-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3228 2026-12-06 21:17 /datos/results/streaming/alertas/part-00008-197c12b8-6839-448e-95eb-fde8c95ee7e6-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3419 2026-12-06 21:15 /datos/results/streaming/alertas/part-00008-1af996d7-055a-4169-a7b7-7e91e5b0419c-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3026 2026-12-06 21:15 /datos/results/streaming/alertas/part-00008-24a4fd73-b87f-4047-9719-b37517b0fb4d-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3163 2026-12-06 21:15 /datos/results/streaming/alertas/part-00008-2c51e48c-b60e-49f6-a6e2-dd9d41849894-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3357 2026-12-06 21:17 /datos/results/streaming/alertas/part-00008-4dece793-ee39-48d7-9089-8ba9f69b7bdd-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3324 2026-12-06 21:16 /datos/results/streaming/alertas/part-00008-50b20942-e6af-40cc-81f6-0404906dcdb6-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3336 2026-12-06 21:18 /datos/results/streaming/alertas/part-00008-53de9933-6232-4e44-a2e2-d75201c3e038-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3120 2026-12-06 21:15 /datos/results/streaming/alertas/part-00008-5cfbb3fa-a6ef-428a-81c0-5e4f5914f7b6-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3463 2026-12-06 21:17 /datos/results/streaming/alertas/part-00008-63b7553c-08b6-4c7d-be97-bbad1fb3a9bd-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3383 2026-12-06 21:15 /datos/results/streaming/alertas/part-00008-6aed101a-1b5e-4f81-a0d4-cc8f8b716677-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3371 2026-12-06 21:15 /datos/results/streaming/alertas/part-00008-803184d8-ec72-4d9e-bb54-abd6ca943a03-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3330 2026-12-06 21:16 /datos/results/streaming/alertas/part-00008-81e07bb0-a908-4015-a1eb-21c63334cb3a-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3214 2026-12-06 21:18 /datos/results/streaming/alertas/part-00008-8d03a24a-cbf5-4725-b579-5df633a73251-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3292 2026-12-06 21:17 /datos/results/streaming/alertas/part-00008-9d740c75-4b61-42fc-9a26-0f0ef6600dad-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3448 2026-12-06 21:16 /datos/results/streaming/alertas/part-00008-a4d5ac01-ae04-4f9c-8964-ed6242e3d245-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3366 2026-12-06 21:16 /datos/results/streaming/alertas/part-00008-bafd7d2b-4ead-4998-b379-019c3d8af11b-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3191 2026-12-06 21:16 /datos/results/streaming/alertas/part-00008-c0d7a672-3bc7-4e4e-8a47-4a18dbf8c635-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3299 2026-12-06 21:17 /datos/results/streaming/alertas/part-00008-c9d2f313-78cd-48ac-9a3b-a244f0f29781-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3198 2026-12-06 21:15 /datos/results/streaming/alertas/part-00008-e3c3e01c-ac3b-4558-88d1-088d8d225394-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3311 2026-12-06 21:16 /datos/results/streaming/alertas/part-00008-f5773ad7-320d-47df-a90c-33f4b2ed48b8-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3308 2026-12-06 21:15 /datos/results/streaming/alertas/part-00009-09773e63-1ffe-40dd-a08f-0cc176fda5c6-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3162 2026-12-06 21:15 /datos/results/streaming/alertas/part-00009-0f3a8b45-8fd6-4f88-aaa1-9274ddb2ae11-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3339 2026-12-06 21:18 /datos/results/streaming/alertas/part-00009-1dddc1b5-7e1e-48fd-b195-d7dfe2be8947-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3392 2026-12-06 21:17 /datos/results/streaming/alertas/part-00009-1fdcb8fc-4447-4642-9879-885f01edb6f5-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3254 2026-12-06 21:17 /datos/results/streaming/alertas/part-00009-4c0762d6-16db-41cf-8430-7dc31354ec80-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3466 2026-12-06 21:15 /datos/results/streaming/alertas/part-00009-632e7d77-3b12-4990-8edf-64e091cda967-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3341 2026-12-06 21:15 /datos/results/streaming/alertas/part-00009-64174014-1a33-4866-99f9-7d57266fd9bf-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3250 2026-12-06 21:16 /datos/results/streaming/alertas/part-00009-6617d736-2f2b-4fe3-8542-69874fddf2d6-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       2996 2026-12-06 21:15 /datos/results/streaming/alertas/part-00009-6927584e-2888-462d-8b74-e7d7bab369c2-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3027 2026-12-06 21:15 /datos/results/streaming/alertas/part-00009-789b235a-ef87-4c36-8e61-dd150c019d1d-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3335 2026-12-06 21:16 /datos/results/streaming/alertas/part-00009-819c15ba-a067-46f8-b592-a0d6475d6119-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3128 2026-12-06 21:17 /datos/results/streaming/alertas/part-00009-98b81281-78eb-4075-9fd2-d731667855bf-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3458 2026-12-06 21:17 /datos/results/streaming/alertas/part-00009-b6a2e47c-14f7-4352-812b-99c96f71523a-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3103 2026-12-06 21:17 /datos/results/streaming/alertas/part-00009-d94e1e1b-1575-46dd-8f04-75da61385162-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3360 2026-12-06 21:15 /datos/results/streaming/alertas/part-00009-ec2022bb-42e4-4fa5-937c-607f4b2a1dae-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3184 2026-12-06 21:16 /datos/results/streaming/alertas/part-00009-ee027b68-62dc-4e4a-a533-a85d47af2664-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3066 2026-12-06 21:16 /datos/results/streaming/alertas/part-00009-ee0375b5-39d4-4b70-9d81-61c8c897bd39-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3362 2026-12-06 21:18 /datos/results/streaming/alertas/part-00009-ee208050-caf0-40a0-bb91-7ffc141bfc58-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3027 2026-12-06 21:16 /datos/results/streaming/alertas/part-00009-f9e591ff-ba23-4fad-87bc-03371ba0beda-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3499 2026-12-06 21:17 /datos/results/streaming/alertas/part-00009-fe77a0ed-d529-4ec8-9ce0-0f40658c03d7-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3058 2026-12-06 21:16 /datos/results/streaming/alertas/part-00010-05b56877-ecf8-4ee8-a817-00e05b7d562f-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3287 2026-12-06 21:18 /datos/results/streaming/alertas/part-00010-05c982b2-93b6-48ec-b1be-9a3093610169-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3405 2026-12-06 21:15 /datos/results/streaming/alertas/part-00010-06c120fa-a467-43ff-814f-b5bbda0f8884-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3460 2026-12-06 21:17 /datos/results/streaming/alertas/part-00010-250fab2c-f413-4d8c-a14a-3935bf198398-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3297 2026-12-06 21:16 /datos/results/streaming/alertas/part-00010-2d98586e-3dd4-4f77-a8d4-ab75a93f629e-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3042 2026-12-06 21:18 /datos/results/streaming/alertas/part-00010-4d0f5c5f-c504-4655-bf1f-838485bfda9f-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3267 2026-12-06 21:15 /datos/results/streaming/alertas/part-00010-533ab0f2-c372-43b4-8da9-8a59574befd9-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3051 2026-12-06 21:17 /datos/results/streaming/alertas/part-00010-5795186a-dba8-4bfb-bed3-fd13d26ce9a8-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3012 2026-12-06 21:16 /datos/results/streaming/alertas/part-00010-59347c72-2d6c-4bda-a670-5ccb91cb3c4b-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3253 2026-12-06 21:15 /datos/results/streaming/alertas/part-00010-639a8620-e184-4c7a-b0e6-62d40b646e93-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3019 2026-12-06 21:16 /datos/results/streaming/alertas/part-00010-64ba3933-c136-4eb8-821f-ef6391dfb759-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3131 2026-12-06 21:16 /datos/results/streaming/alertas/part-00010-7daa764d-54eb-4d52-8e50-de38d1fca537-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3209 2026-12-06 21:17 /datos/results/streaming/alertas/part-00010-85ac5bdd-d223-43d7-858c-e6a2bce48d03-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3020 2026-12-06 21:17 /datos/results/streaming/alertas/part-00010-9e5fb54e-f024-43bc-853c-b8653351ccb8-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3286 2026-12-06 21:15 /datos/results/streaming/alertas/part-00010-a66d1fc8-32ad-4dcf-9a32-ae55dad90cd8-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3354 2026-12-06 21:16 /datos/results/streaming/alertas/part-00010-bf84abf6-c6e3-4bd2-adab-18d9f1367343-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3179 2026-12-06 21:15 /datos/results/streaming/alertas/part-00010-c9e72a3a-3899-4ccd-a0d5-afd0dcdb3e33-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3200 2026-12-06 21:17 /datos/results/streaming/alertas/part-00010-d305c665-bae6-4856-b5d6-f17aff698c84-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3067 2026-12-06 21:17 /datos/results/streaming/alertas/part-00010-dc5422f2-1a40-4edf-8650-7095489bdab5-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3081 2026-12-06 21:15 /datos/results/streaming/alertas/part-00010-f00cecec-ab62-4ae9-b8a7-ebe7e037aa11-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3165 2026-12-06 21:15 /datos/results/streaming/alertas/part-00010-f0b5a699-455f-4d3b-8997-63796dab8830-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3327 2026-12-06 21:16 /datos/results/streaming/alertas/part-00011-05c6999a-d04b-4f47-8265-8f58372b6f2e-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3520 2026-12-06 21:15 /datos/results/streaming/alertas/part-00011-06ba76a0-2f10-4359-be49-163c3e600dec-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3345 2026-12-06 21:18 /datos/results/streaming/alertas/part-00011-08900f99-f8b1-4b73-810a-5e60558e8846-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3544 2026-12-06 21:16 /datos/results/streaming/alertas/part-00011-12667c90-6f2d-4649-a538-51f8563f7333-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3257 2026-12-06 21:16 /datos/results/streaming/alertas/part-00011-21198cf0-6264-45a9-a38d-148650bceb15-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       2960 2026-12-06 21:17 /datos/results/streaming/alertas/part-00011-34c43fa5-efdd-4c50-8e1f-c0bf16c59db0-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3252 2026-12-06 21:18 /datos/results/streaming/alertas/part-00011-37c6371b-6c68-437b-b936-791468f7d196-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3284 2026-12-06 21:17 /datos/results/streaming/alertas/part-00011-5832666f-a1fa-4db0-b035-28e4a0f8a698-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3139 2026-12-06 21:17 /datos/results/streaming/alertas/part-00011-58ef6640-c52a-4002-87a8-610c0f49587f-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3115 2026-12-06 21:17 /datos/results/streaming/alertas/part-00011-5d6c2eab-a5ec-4123-a93b-c977c373c018-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3151 2026-12-06 21:15 /datos/results/streaming/alertas/part-00011-63e1559c-ab0b-4373-86a1-cf96c924bf35-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3197 2026-12-06 21:15 /datos/results/streaming/alertas/part-00011-7a6a9283-1b7f-45f2-bba1-b9efbff3f1eb-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3447 2026-12-06 21:15 /datos/results/streaming/alertas/part-00011-90ec0946-176c-4a57-a1ac-81b1147b5545-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3292 2026-12-06 21:15 /datos/results/streaming/alertas/part-00011-a4bafb06-eab7-458d-9e99-2bc684544cca-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3332 2026-12-06 21:15 /datos/results/streaming/alertas/part-00011-a904ea81-90c1-4270-93bf-8e3fd54d6a26-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3425 2026-12-06 21:15 /datos/results/streaming/alertas/part-00011-b9754acf-2bdc-405e-bb48-bc323bd82799-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3368 2026-12-06 21:17 /datos/results/streaming/alertas/part-00011-ce4e37a1-c90a-4813-b3b9-42e2a19fbe0a-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3320 2026-12-06 21:16 /datos/results/streaming/alertas/part-00011-d05f0d8b-f050-426e-94a2-cce967b0518f-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3310 2026-12-06 21:16 /datos/results/streaming/alertas/part-00011-e2140ec8-7c53-4477-9103-2e2148b99123-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3094 2026-12-06 21:17 /datos/results/streaming/alertas/part-00011-ebd49402-776a-4a54-94a1-2afe62c75cac-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       3391 2026-12-06 21:16 /datos/results/streaming/alertas/part-00011-f6c75760-e291-401f-98e9-7dfb0fe1524a-c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 21:18 /datos/results/streaming/ventanas
+drwxr-xr-x   - spark  supergroup          0 2026-12-06 21:18 /datos/results/streaming/ventanas/_spark_metadata
+-rw-r--r--   2 spark  supergroup        251 2026-12-06 21:15 /datos/results/streaming/ventanas/_spark_metadata/0
+-rw-r--r--   2 spark  supergroup       1752 2026-12-06 21:15 /datos/results/streaming/ventanas/_spark_metadata/1
+-rw-r--r--   2 spark  supergroup        251 2026-12-06 21:16 /datos/results/streaming/ventanas/_spark_metadata/10
+-rw-r--r--   2 spark  supergroup        251 2026-12-06 21:16 /datos/results/streaming/ventanas/_spark_metadata/11
+-rw-r--r--   2 spark  supergroup        251 2026-12-06 21:16 /datos/results/streaming/ventanas/_spark_metadata/12
+-rw-r--r--   2 spark  supergroup        251 2026-12-06 21:17 /datos/results/streaming/ventanas/_spark_metadata/13
+-rw-r--r--   2 spark  supergroup        251 2026-12-06 21:17 /datos/results/streaming/ventanas/_spark_metadata/14
+-rw-r--r--   2 spark  supergroup       1251 2026-12-06 21:17 /datos/results/streaming/ventanas/_spark_metadata/15
+-rw-r--r--   2 spark  supergroup        251 2026-12-06 21:17 /datos/results/streaming/ventanas/_spark_metadata/16
+-rw-r--r--   2 spark  supergroup        251 2026-12-06 21:17 /datos/results/streaming/ventanas/_spark_metadata/17
+-rw-r--r--   2 spark  supergroup        251 2026-12-06 21:17 /datos/results/streaming/ventanas/_spark_metadata/18
+-rw-r--r--   2 spark  supergroup       8483 2026-12-06 21:18 /datos/results/streaming/ventanas/_spark_metadata/19.compact
+-rw-r--r--   2 spark  supergroup        251 2026-12-06 21:15 /datos/results/streaming/ventanas/_spark_metadata/2
+-rw-r--r--   2 spark  supergroup        251 2026-12-06 21:18 /datos/results/streaming/ventanas/_spark_metadata/20
+-rw-r--r--   2 spark  supergroup       1502 2026-12-06 21:18 /datos/results/streaming/ventanas/_spark_metadata/21
+-rw-r--r--   2 spark  supergroup        251 2026-12-06 21:15 /datos/results/streaming/ventanas/_spark_metadata/3
+-rw-r--r--   2 spark  supergroup        251 2026-12-06 21:15 /datos/results/streaming/ventanas/_spark_metadata/4
+-rw-r--r--   2 spark  supergroup        251 2026-12-06 21:15 /datos/results/streaming/ventanas/_spark_metadata/5
+-rw-r--r--   2 spark  supergroup        251 2026-12-06 21:15 /datos/results/streaming/ventanas/_spark_metadata/6
+-rw-r--r--   2 spark  supergroup        251 2026-12-06 21:16 /datos/results/streaming/ventanas/_spark_metadata/7
+-rw-r--r--   2 spark  supergroup        251 2026-12-06 21:16 /datos/results/streaming/ventanas/_spark_metadata/8
+-rw-r--r--   2 spark  supergroup       4993 2026-12-06 21:16 /datos/results/streaming/ventanas/_spark_metadata/9.compact
+-rw-r--r--   2 spark  supergroup        738 2026-12-06 21:15 /datos/results/streaming/ventanas/part-00000-1299bf17-d34a-4406-a6ff-1279e9a5628b-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup        738 2026-12-06 21:15 /datos/results/streaming/ventanas/part-00000-20cb72d4-4c00-4906-a75c-2f86bcd6560f-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup        738 2026-12-06 21:18 /datos/results/streaming/ventanas/part-00000-290ea9e9-a30e-4360-91da-69409ccfb611-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup        738 2026-12-06 21:16 /datos/results/streaming/ventanas/part-00000-2fca55c7-773a-4c84-9d8a-da83fe946495-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup        738 2026-12-06 21:17 /datos/results/streaming/ventanas/part-00000-4d6347d5-a2e7-42bb-b24c-e4932a3db2b4-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup        738 2026-12-06 21:16 /datos/results/streaming/ventanas/part-00000-4e4bf586-bdda-44c2-a676-eb0e89402241-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup        738 2026-12-06 21:17 /datos/results/streaming/ventanas/part-00000-52abbace-08c2-4be2-9e67-ba63213ab113-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup        738 2026-12-06 21:18 /datos/results/streaming/ventanas/part-00000-544e3cfd-79a5-4311-86ff-da7892eeb6be-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup        738 2026-12-06 21:17 /datos/results/streaming/ventanas/part-00000-6ebc518a-1eb9-4dcb-ae00-342ee42d3e65-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       1847 2026-12-06 21:15 /datos/results/streaming/ventanas/part-00000-731ab03b-1826-4b64-ab57-e7041e3e25ac-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup        738 2026-12-06 21:15 /datos/results/streaming/ventanas/part-00000-7c6016ea-60a4-4950-b82b-e3650b97cd6e-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup        738 2026-12-06 21:16 /datos/results/streaming/ventanas/part-00000-90611408-ca07-49f6-8e81-128f45967659-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup        738 2026-12-06 21:17 /datos/results/streaming/ventanas/part-00000-9a8814f2-6996-4f2b-8b09-9d8d2a187f7e-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       1824 2026-12-06 21:18 /datos/results/streaming/ventanas/part-00000-9bf7858c-c9f0-402a-93ea-9f7d93e9bb6a-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup        738 2026-12-06 21:16 /datos/results/streaming/ventanas/part-00000-ad631347-9fb2-4856-99bc-f28e2b757e49-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup        738 2026-12-06 21:15 /datos/results/streaming/ventanas/part-00000-b92a6b7c-2b29-476e-866c-ea375f00e19f-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup        738 2026-12-06 21:15 /datos/results/streaming/ventanas/part-00000-c2ee3c62-93e4-4bfb-abf7-8a7a6f48d89e-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup        738 2026-12-06 21:16 /datos/results/streaming/ventanas/part-00000-c8895dcb-223c-43a3-a6ab-e5ed1a42394d-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup        738 2026-12-06 21:17 /datos/results/streaming/ventanas/part-00000-ccdea004-6f79-4633-8e5f-02f30c05b81b-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup        738 2026-12-06 21:16 /datos/results/streaming/ventanas/part-00000-ce0c7823-3519-420b-bc44-d1e6320fbc0d-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup        738 2026-12-06 21:17 /datos/results/streaming/ventanas/part-00000-dd72d9ea-4652-4623-9aee-5a060fc59445-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup        738 2026-12-06 21:15 /datos/results/streaming/ventanas/part-00000-e0427dba-1093-42ef-b808-2d119efa0107-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       1818 2026-12-06 21:18 /datos/results/streaming/ventanas/part-00001-2d27d71f-d8f5-41b4-8a13-535c256187be-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       1895 2026-12-06 21:15 /datos/results/streaming/ventanas/part-00001-b9b24d1a-3c47-4fd4-ae00-e0d6a678dbf9-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       1846 2026-12-06 21:17 /datos/results/streaming/ventanas/part-00002-a088eddc-b513-4ed4-986a-f7d97c4a2e57-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       1935 2026-12-06 21:16 /datos/results/streaming/ventanas/part-00002-b1282269-0254-4e68-93cb-b9831ca65b37-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       1848 2026-12-06 21:15 /datos/results/streaming/ventanas/part-00002-e3d3c8c9-a131-4cc8-9021-1ea9108b0fde-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       1887 2026-12-06 21:15 /datos/results/streaming/ventanas/part-00003-0da86340-c4c4-4331-b87b-dd1bf9e5de13-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       1830 2026-12-06 21:18 /datos/results/streaming/ventanas/part-00003-ad717b2a-b456-480d-9911-46fe2e17b58c-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       1853 2026-12-06 21:16 /datos/results/streaming/ventanas/part-00003-b7d64783-09d6-47c0-bedb-cdb3823d79ce-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       1845 2026-12-06 21:18 /datos/results/streaming/ventanas/part-00004-195e5f18-d776-499a-9321-50b0dc9f83ab-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       1886 2026-12-06 21:17 /datos/results/streaming/ventanas/part-00004-73f6e5c1-7087-4c1f-b4a5-33fb852f11b0-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       1799 2026-12-06 21:15 /datos/results/streaming/ventanas/part-00004-bc724f04-82ac-48da-b666-cff4362b34f6-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       1852 2026-12-06 21:18 /datos/results/streaming/ventanas/part-00005-b09295f5-1c79-4691-b1cc-f84375f45441-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       1852 2026-12-06 21:15 /datos/results/streaming/ventanas/part-00005-c82b97bd-85d1-4ef9-8d19-99e02b21d587-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       1826 2026-12-06 21:16 /datos/results/streaming/ventanas/part-00006-0caf1260-e661-4df9-bffe-75e31777d206-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       1846 2026-12-06 21:17 /datos/results/streaming/ventanas/part-00006-3392cc90-b385-458b-b741-9b0e5061797a-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       1818 2026-12-06 21:17 /datos/results/streaming/ventanas/part-00007-041b805a-5714-49ec-a586-fc12d465ab71-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       1758 2026-12-06 21:15 /datos/results/streaming/ventanas/part-00008-dbeab62c-89bd-4fdd-a7c4-a9fbfbfc8ad3-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       1895 2026-12-06 21:18 /datos/results/streaming/ventanas/part-00008-e2310672-97a8-4ea2-83d1-4fc09a594995-c000.snappy.parquet
+-rw-r--r--   2 spark  supergroup       1831 2026-12-06 21:16 /datos/results/streaming/ventanas/part-00010-c0ab04bc-bd7f-40a8-bce8-6ecd149646df-c000.snappy.parquet
+
+## Replicación, tamaño de bloque y bytes
+replicacion=2 bloque=33554432 bytes=463340494
+
+## Bloques y ubicación (fsck)
+FSCK started by hadoop (auth:SIMPLE) from /172.19.0.4 for path /datos/raw/historico_5000000.csv at Sun Dec 06 21:46:30 UTC 2026
+
+/datos/raw/historico_5000000.csv 463340494 bytes, replicated: replication=2, 14 block(s):  OK
+0. BP-1861615703-172.19.0.4-1796519006051:blk_1073743136_2312 len=33554432 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.3:9866,DS-e6801154-bd11-4e5f-a337-3f2427f0f7ce,DISK], DatanodeInfoWithStorage[172.19.0.2:9866,DS-1a7b6b9c-5d27-48ee-ba0f-7f4b78c93f52,DISK]]
+1. BP-1861615703-172.19.0.4-1796519006051:blk_1073743137_2313 len=33554432 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.2:9866,DS-1a7b6b9c-5d27-48ee-ba0f-7f4b78c93f52,DISK], DatanodeInfoWithStorage[172.19.0.3:9866,DS-e6801154-bd11-4e5f-a337-3f2427f0f7ce,DISK]]
+2. BP-1861615703-172.19.0.4-1796519006051:blk_1073743138_2314 len=33554432 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.3:9866,DS-e6801154-bd11-4e5f-a337-3f2427f0f7ce,DISK], DatanodeInfoWithStorage[172.19.0.2:9866,DS-1a7b6b9c-5d27-48ee-ba0f-7f4b78c93f52,DISK]]
+3. BP-1861615703-172.19.0.4-1796519006051:blk_1073743139_2315 len=33554432 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.3:9866,DS-e6801154-bd11-4e5f-a337-3f2427f0f7ce,DISK], DatanodeInfoWithStorage[172.19.0.2:9866,DS-1a7b6b9c-5d27-48ee-ba0f-7f4b78c93f52,DISK]]
+4. BP-1861615703-172.19.0.4-1796519006051:blk_1073743140_2316 len=33554432 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.3:9866,DS-e6801154-bd11-4e5f-a337-3f2427f0f7ce,DISK], DatanodeInfoWithStorage[172.19.0.2:9866,DS-1a7b6b9c-5d27-48ee-ba0f-7f4b78c93f52,DISK]]
+5. BP-1861615703-172.19.0.4-1796519006051:blk_1073743141_2317 len=33554432 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.3:9866,DS-e6801154-bd11-4e5f-a337-3f2427f0f7ce,DISK], DatanodeInfoWithStorage[172.19.0.2:9866,DS-1a7b6b9c-5d27-48ee-ba0f-7f4b78c93f52,DISK]]
+6. BP-1861615703-172.19.0.4-1796519006051:blk_1073743142_2318 len=33554432 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.3:9866,DS-e6801154-bd11-4e5f-a337-3f2427f0f7ce,DISK], DatanodeInfoWithStorage[172.19.0.2:9866,DS-1a7b6b9c-5d27-48ee-ba0f-7f4b78c93f52,DISK]]
+7. BP-1861615703-172.19.0.4-1796519006051:blk_1073743143_2319 len=33554432 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.3:9866,DS-e6801154-bd11-4e5f-a337-3f2427f0f7ce,DISK], DatanodeInfoWithStorage[172.19.0.2:9866,DS-1a7b6b9c-5d27-48ee-ba0f-7f4b78c93f52,DISK]]
+8. BP-1861615703-172.19.0.4-1796519006051:blk_1073743144_2320 len=33554432 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.2:9866,DS-1a7b6b9c-5d27-48ee-ba0f-7f4b78c93f52,DISK], DatanodeInfoWithStorage[172.19.0.3:9866,DS-e6801154-bd11-4e5f-a337-3f2427f0f7ce,DISK]]
+9. BP-1861615703-172.19.0.4-1796519006051:blk_1073743145_2321 len=33554432 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.3:9866,DS-e6801154-bd11-4e5f-a337-3f2427f0f7ce,DISK], DatanodeInfoWithStorage[172.19.0.2:9866,DS-1a7b6b9c-5d27-48ee-ba0f-7f4b78c93f52,DISK]]
+10. BP-1861615703-172.19.0.4-1796519006051:blk_1073743146_2322 len=33554432 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.3:9866,DS-e6801154-bd11-4e5f-a337-3f2427f0f7ce,DISK], DatanodeInfoWithStorage[172.19.0.2:9866,DS-1a7b6b9c-5d27-48ee-ba0f-7f4b78c93f52,DISK]]
+11. BP-1861615703-172.19.0.4-1796519006051:blk_1073743147_2323 len=33554432 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.2:9866,DS-1a7b6b9c-5d27-48ee-ba0f-7f4b78c93f52,DISK], DatanodeInfoWithStorage[172.19.0.3:9866,DS-e6801154-bd11-4e5f-a337-3f2427f0f7ce,DISK]]
+12. BP-1861615703-172.19.0.4-1796519006051:blk_1073743148_2324 len=33554432 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.3:9866,DS-e6801154-bd11-4e5f-a337-3f2427f0f7ce,DISK], DatanodeInfoWithStorage[172.19.0.2:9866,DS-1a7b6b9c-5d27-48ee-ba0f-7f4b78c93f52,DISK]]
+13. BP-1861615703-172.19.0.4-1796519006051:blk_1073743149_2325 len=27132878 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.2:9866,DS-1a7b6b9c-5d27-48ee-ba0f-7f4b78c93f52,DISK], DatanodeInfoWithStorage[172.19.0.3:9866,DS-e6801154-bd11-4e5f-a337-3f2427f0f7ce,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	2
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	463340494 B
+ Total files:	1
+ Total blocks (validated):	14 (avg. block size 33095749 B)
+ Minimally replicated blocks:	14 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	2
+ Average block replication:	2.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Sun Dec 06 21:46:30 UTC 2026 in 4 milliseconds
+
+
+The filesystem under path '/datos/raw/historico_5000000.csv' is HEALTHY

@@ -1,0 +1,5 @@
+nivel_ev_s,batches,entrada_prom,proceso_prom,duracion_prom_ms,duracion_max_ms,al_dia,cabe_en_trigger
+50,5,51.0,432.0,1195.2,1413,True,True
+200,7,211.1,1919.3,1163.7,1897,True,True
+500,7,548.8,5103.2,1153.0,1854,True,True
+1000,5,1019.2,8892.7,1226.6,1701,True,True

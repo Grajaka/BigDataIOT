@@ -1,0 +1,31 @@
+== Contenedores
+SERVICE          STATUS
+datanode1        Up About a minute (healthy)
+datanode2        Up About a minute (healthy)
+jupyter          Up 43 seconds
+kafka            Up About a minute (healthy)
+namenode         Up About a minute (healthy)
+spark-history    Up 43 seconds
+spark-master     Up About a minute (healthy)
+spark-worker-1   Up 41 seconds
+spark-worker-2   Up 42 seconds
+
+== HDFS: DataNodes vivos y replicación configurada
+DFS Remaining: 906238541824 (844.00 GB)
+Live datanodes (2):
+Name: 172.19.0.5:9866 (gdm-iot-datanode1-1.gdm-net)
+DFS Remaining: 453119270912 (422.00 GB)
+Name: 172.19.0.6:9866 (gdm-iot-datanode2-1.gdm-net)
+DFS Remaining: 453119270912 (422.00 GB)
+dfs.replication = 2
+
+== Spark: Workers registrados en el Master
+Workers vivos: 2  núcleos: 4  memoria: 4096 MB
+  spark-worker-1  ALIVE  2 núcleos  2048 MB
+  spark-worker-2  ALIVE  2 núcleos  2048 MB
+
+== Kafka: topic iot-sensores
+Topic: iot-sensores	TopicId: frmTNzQNQ02iMopk1qE34Q	PartitionCount: 3	ReplicationFactor: 1	Configs: min.insync.replicas=1
+	Topic: iot-sensores	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: iot-sensores	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: iot-sensores	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 

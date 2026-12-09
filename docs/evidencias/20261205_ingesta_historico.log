@@ -1,0 +1,15 @@
+# Ingesta historico - 2026-12-05 23:26:54
+
+## Tamaño local: 92651007 bytes, filas (con encabezado): 1020001
+
+## Estructura HDFS
+drwxr-xr-x   - hadoop supergroup          0 2026-12-06 04:26 /datos/processed
+drwxr-xr-x   - hadoop supergroup          0 2026-12-06 04:26 /datos/raw
+-rw-r--r--   2 hadoop supergroup   92651007 2026-12-06 04:26 /datos/raw/historico.csv
+-rw-r--r--   2 hadoop supergroup        590 2026-12-06 04:26 /datos/raw/historico_resumen.json
+drwxr-xr-x   - hadoop supergroup          0 2026-12-06 04:26 /datos/rejected
+drwxr-xr-x   - hadoop supergroup          0 2026-12-06 04:26 /datos/results
+drwxr-xr-x   - hadoop supergroup          0 2026-12-06 04:26 /datos/results/batch
+drwxr-xr-x   - hadoop supergroup          0 2026-12-06 04:26 /datos/results/streaming
+
+## Replicación, tamaño de bloque y bytes

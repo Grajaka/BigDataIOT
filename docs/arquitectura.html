@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquitectura GDM IoT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE sobrio y técnico, como el cartel de una sustentación de laboratorio.
+   IDEA el plano de una planta con dos líneas de producción (batch y streaming) que comparten almacén (HDFS) y control de calidad.
+   PICTURE diagrama SVG a todo el ancho: seis etapas en columnas, flechas animadas y registros en movimiento, pasos internos de cada job.
+   COLOUR banda azul oxford, paneles blancos, azul para batch, magenta para streaming, tinta para lo compartido.
+   TYPE Red Hat Display + Red Hat Text.
+   LAYOUT banda de título con leyenda, controles, diagrama con scroll horizontal en pantallas estrechas, tablas de etapas y zonas, justificación. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1f4b,#e6ebf7);--mut:light-dark(#4d5b7c,#9aa8c7);
+ --panel:light-dark(#f3f6fc,#0f1d40);--chip:light-dark(#ffffff,#16285a);--line:light-dark(#c9d3e8,#2a3c6e);
+ --b:light-dark(#2459d6,#6f9bff);--s:light-dark(#e0115f,#ff4f8f);--band:#0b1f4b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1480px;margin:0 auto}
+header.band{background:var(--band);color:#fff;padding-top:clamp(22px,3vw,40px);padding-bottom:clamp(20px,2.4vw,30px)}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,3.4vw,42px);max-width:30ch}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:16px}
+header p{max-width:86ch;color:#c9d4f0;margin:10px 0 0}
+.key{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;font-size:15px;color:#dfe6f7}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{width:28px;height:0;border-top:3px dashed}
+.fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.fbar span{color:var(--mut);font-size:14px;margin-right:4px}
+.fbar .sep{flex:1}
+button{font:600 15px "Red Hat Text",sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:hover{border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--s);outline-offset:2px}
+figure{margin:0}
+.scroll{overflow-x:auto}
+.dia{display:block;width:100%;min-width:1100px;height:auto}
+figcaption{color:var(--mut);font-size:15px;margin-top:12px;max-width:90ch}
+.dia text{fill:var(--ink);font-family:"Red Hat Text",sans-serif;font-size:13px}
+.dia .h{font:700 15px "Red Hat Display",sans-serif}
+.dia .col{font:700 13px "Red Hat Display",sans-serif;fill:var(--mut)}
+.dia .sm{font-size:11.5px;fill:var(--mut)}
+.dia .st{font-size:12px}
+.dia .lab{font:600 11.5px "Red Hat Text",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.dia .tb{fill:var(--b);font-weight:600}.dia .ts{fill:var(--s);font-weight:600}.dia .tn{fill:var(--mut);font-weight:600}
+.dia .num{font:700 12px "Red Hat Display",sans-serif;fill:var(--bg)}
+.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.chip{fill:var(--chip);stroke:var(--line)}
+.bb{stroke:var(--b)}.sb{stroke:var(--s)}
+.cmp{fill:none;stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 6}
+.rule{fill:var(--chip);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4}
+.base{fill:none;stroke-width:2.5;opacity:.22}
+.flow{fill:none;stroke-width:2.5;stroke-dasharray:8 7;animation:dash .9s linear infinite}
+.flow.s{animation-duration:.5s}
+.flow.m{stroke-width:1.6;stroke-dasharray:2 5;animation-duration:1.4s}
+.fb{stroke:var(--b)}.fs{stroke:var(--s)}.fr{stroke:var(--ink)}.fm{stroke:var(--mut)}
+.db{fill:var(--b)}.ds{fill:var(--s)}.dr{fill:var(--ink)}.dm{fill:var(--mut)}
+@keyframes dash{to{stroke-dashoffset:-15}}
+.g-b,.g-s{transition:opacity .3s}
+figure.only-b .g-s,figure.only-s .g-b{opacity:.1}
+figure.paused .flow{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}.dot{display:none}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+th{font:700 14px "Red Hat Display",sans-serif;color:var(--mut)}
+td:first-child{font-weight:600;white-space:nowrap}
+code{font-size:.92em;overflow-wrap:anywhere}
+.tag{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
+.cols p,.cols li{max-width:68ch}
+ul{padding-left:20px;margin:0}li{margin-bottom:8px}
+.note{color:var(--mut);font-size:14px;margin-top:18px}
+.alt{background:var(--panel)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>Dos rutas, un HDFS: historial en batch y alertas en tiempo real</h1>
+  <p>Arquitectura Lambda simplificada para los sensores IoT agroindustriales, de la fuente a la consulta. El historial se carga a HDFS y lo reprocesa Spark en batch. Los eventos nuevos entran por Kafka y los procesa Spark Structured Streaming. Las dos rutas aplican el mismo módulo de reglas de calidad, escriben Parquet en el mismo HDFS y todo corre en Docker Compose.</p>
+  <div class="key">
+   <span><i style="border-color:#6f9bff"></i>Ruta batch (historial)</span>
+   <span><i style="border-color:#ff4f8f"></i>Ruta streaming (tiempo real)</span>
+   <span><i style="border-color:#dfe6f7"></i>Reglas compartidas</span>
+   <span><i style="border-color:#9aa8c7;border-top-style:dotted"></i>Métricas hacia monitoreo</span>
+  </div>
+ </div>
+</header>
+
+<section class="band" style="padding-top:20px">
+ <div class="wrap">
+  <div class="fbar" role="group" aria-label="Controles del diagrama">
+   <span>Mostrar</span>
+   <button type="button" data-f="" aria-pressed="true">Todo</button>
+   <button type="button" data-f="only-b" aria-pressed="false">Ruta batch</button>
+   <button type="button" data-f="only-s" aria-pressed="false">Ruta streaming</button>
+   <span class="sep"></span>
+   <button type="button" id="play" aria-pressed="false">Pausar animación</button>
+  </div>
+  <figure id="fig">
+   <div class="scroll">
+   <svg id="dia" class="dia" viewBox="0 0 1480 1010" role="img" aria-label="Flujo de datos en seis etapas. Batch: el generador histórico produce un CSV de al menos un millón de registros, un script lo sube a /datos/raw en HDFS, el job batch de Spark lo valida, deduplica y escribe Parquet en processed, rejected y results/batch. Streaming: el productor publica JSON en Kafka, el topic iot-sensores de tres particiones alimenta Spark Structured Streaming, que valida, genera alertas y ventanas de un minuto y escribe en results/streaming y checkpoints. Ambas rutas usan common/quality.py. JupyterLab consulta los Parquet con Spark SQL. Kafka, Spark, HDFS y JupyterLab envían métricas al monitoreo.">
+    <defs>
+     <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--b)"/></marker>
+     <marker id="as" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--s)"/></marker>
+     <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker>
+     <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker>
+    </defs>
+
+    <!-- Docker Compose -->
+    <rect class="cmp" x="16" y="16" width="1448" height="978" rx="18"/>
+    <text x="40" y="46" class="h">Docker Compose</text>
+    <text x="180" y="46" class="sm">red interna · volúmenes persistentes · healthchecks · imágenes con versión fija</text>
+
+    <!-- Etapas -->
+    <g id="stages"></g>
+
+    <!-- ===== Ruta batch ===== -->
+    <g class="g-b">
+     <text x="40" y="186" class="lab" style="fill:var(--b)">Ruta batch · historial</text>
+     <rect class="box bb" x="40" y="200" width="180" height="150" rx="10"/>
+     <text x="54" y="226" class="h">Generador histórico</text>
+     <text x="54" y="246" class="tb">Python + NumPy</text>
+     <text x="54" y="270">≥ 1.000.000 registros</text>
+     <text x="54" y="290">semilla fija (42)</text>
+     <text x="54" y="310">duplicados, nulos y</text>
+     <text x="54" y="330">valores fuera de rango</text>
+
+     <rect class="box bb" x="260" y="200" width="180" height="150" rx="10"/>
+     <text x="274" y="226" class="h">Carga a HDFS</text>
+     <text x="274" y="246" class="tb">Bash + cliente HDFS</text>
+     <text x="274" y="270">hdfs dfs -put</text>
+     <text x="274" y="290">organiza /datos/raw</text>
+     <text x="274" y="310">verifica bloques y</text>
+     <text x="274" y="330">réplicas con fsck</text>
+
+     <rect class="box bb" x="480" y="160" width="180" height="230" rx="10"/>
+     <text x="494" y="186" class="h">HDFS · raw</text>
+     <text x="494" y="206" class="tb">Apache Hadoop</text>
+     <rect class="chip" x="492" y="218" width="156" height="30" rx="6"/>
+     <text x="570" y="238" text-anchor="middle" class="st">NameNode · metadatos</text>
+     <rect class="chip" x="492" y="256" width="75" height="30" rx="6"/><text x="529" y="276" text-anchor="middle" class="st">DataNode 1</text>
+     <rect class="chip" x="573" y="256" width="75" height="30" rx="6"/><text x="610" y="276" text-anchor="middle" class="st">DataNode 2</text>
+     <text x="494" y="310">/datos/raw · CSV</text>
+     <text x="494" y="330">inmutable</text>
+     <text x="494" y="350">replicación 2</text>
+     <text x="494" y="372" class="sm">base del reprocesamiento</text>
+    </g>
+
+    <!-- ===== Ruta streaming ===== -->
+    <g class="g-s">
+     <text x="40" y="551" class="lab" style="fill:var(--s)">Ruta streaming · tiempo real</text>
+     <rect class="box sb" x="40" y="565" width="180" height="150" rx="10"/>
+     <text x="54" y="591" class="h">Productor continuo</text>
+     <text x="54" y="611" class="ts">Python + kafka-python</text>
+     <text x="54" y="635">eventos JSON</text>
+     <text x="54" y="655">10 eventos/s (ajustable)</text>
+     <text x="54" y="675">mismos errores que</text>
+     <text x="54" y="695">el histórico</text>
+
+     <rect class="box sb" x="260" y="565" width="180" height="150" rx="10"/>
+     <text x="274" y="591" class="h">Kafka</text>
+     <text x="274" y="611" class="ts">1 broker · modo KRaft</text>
+     <text x="274" y="635">puerto 9092</text>
+     <text x="274" y="655">desacopla productor</text>
+     <text x="274" y="675">y consumidor</text>
+     <text x="274" y="695">absorbe picos</text>
+
+     <rect class="box sb" x="480" y="540" width="180" height="200" rx="10"/>
+     <text x="494" y="566" class="h">Topic iot-sensores</text>
+     <text x="494" y="586" class="ts">3 particiones · log</text>
+     <rect class="chip" x="492" y="598" width="156" height="26" rx="5"/><text x="502" y="616" class="sm">P0</text>
+     <rect class="chip" x="492" y="632" width="156" height="26" rx="5"/><text x="502" y="650" class="sm">P1</text>
+     <rect class="chip" x="492" y="666" width="156" height="26" rx="5"/><text x="502" y="684" class="sm">P2</text>
+     <text x="494" y="712">clave: device_id</text>
+     <text x="494" y="730" class="sm">retención configurable</text>
+    </g>
+
+    <!-- ===== Spark ===== -->
+    <rect class="box" x="700" y="108" width="260" height="684" rx="12"/>
+    <text x="714" y="132" class="h">Spark</text>
+    <text x="768" y="132" class="tn">Master + 2 Workers</text>
+    <g text-anchor="middle">
+     <rect class="chip" x="712" y="142" width="76" height="34" rx="6"/><text x="750" y="156" class="st">Master</text><text x="750" y="170" class="sm">:7077</text>
+     <rect class="chip" x="792" y="142" width="76" height="34" rx="6"/><text x="830" y="156" class="st">Worker 1</text><text x="830" y="170" class="sm">2 CPU · 2 GB</text>
+     <rect class="chip" x="872" y="142" width="76" height="34" rx="6"/><text x="910" y="156" class="st">Worker 2</text><text x="910" y="170" class="sm">2 CPU · 2 GB</text>
+    </g>
+    <g class="g-b">
+     <rect class="box bb" x="712" y="186" width="236" height="248" rx="8" style="fill:var(--chip)"/>
+     <text x="724" y="208" class="h">Job batch</text>
+     <text x="724" y="226" class="tb">PySpark DataFrame + RDD</text>
+     <g id="bsteps"></g>
+    </g>
+    <rect class="rule" x="712" y="448" width="236" height="56" rx="8"/>
+    <text x="724" y="471" class="h">Reglas de calidad</text>
+    <text x="724" y="491" class="sm">common/quality.py · umbrales</text>
+    <g class="g-s">
+     <rect class="box sb" x="712" y="518" width="236" height="262" rx="8" style="fill:var(--chip)"/>
+     <text x="724" y="540" class="h">Structured Streaming</text>
+     <text x="724" y="558" class="ts">PySpark · microbatches</text>
+     <g id="ssteps"></g>
+    </g>
+
+    <!-- ===== HDFS zonas ===== -->
+    <rect class="box" x="1000" y="108" width="180" height="684" rx="12"/>
+    <text x="1014" y="132" class="h">HDFS · zonas</text>
+    <text x="1014" y="150" class="tn">Parquet · replicación 2</text>
+    <g class="g-b"><g id="zb"></g></g>
+    <text x="1090" y="468" text-anchor="middle" class="sm">mismo clúster</text>
+    <text x="1090" y="484" text-anchor="middle" class="sm">que /datos/raw</text>
+    <g class="g-s"><g id="zs"></g></g>
+
+    <!-- ===== Consulta ===== -->
+    <rect class="box" x="1220" y="108" width="220" height="684" rx="12"/>
+    <text x="1234" y="132" class="h">JupyterLab</text>
+    <text x="1234" y="150" class="tn">Spark SQL sobre Parquet</text>
+    <g class="g-b"><g id="qb"></g></g>
+    <g class="g-s"><g id="qs"></g></g>
+
+    <!-- ===== Monitoreo ===== -->
+    <rect class="box" x="40" y="852" width="1400" height="104" rx="12"/>
+    <text x="56" y="878" class="h">Monitoreo</text>
+    <text x="140" y="878" class="sm">estado, distribución del trabajo y rendimiento</text>
+    <g id="mon" text-anchor="middle"></g>
+
+    <!-- Flechas: se generan desde la tabla de aristas -->
+    <g class="g-b" id="eb"></g>
+    <g class="g-s" id="es"></g>
+    <g id="eo"></g>
+   </svg>
+   </div>
+   <figcaption>Cada punto en movimiento es un registro. En streaming los puntos van más rápido porque los eventos se procesan en microbatches a medida que llegan; en batch se procesa todo el historial de una vez. Si cambia una regla de calidad, se vuelve a ejecutar el job batch sobre <code>/datos/raw</code>, que nunca se modifica. <a href="#hdfs" style="color:inherit">Ver el detalle de la ingesta a HDFS</a> y <a href="#mapreduce" style="color:inherit">el detalle del MapReduce</a>.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="band alt" id="hdfs">
+ <div class="wrap">
+  <h2>Detalle de la ingesta a HDFS: cliente, bloques, escritura y lectura</h2>
+  <p style="margin:0 0 18px;max-width:86ch">Zoom a la etapa 2 del diagrama. Los datos reales son los de la prueba: <code>historico.csv</code> de 92.651.007 bytes subido con bloques de 32 MB y replicación 2. Los IDs de bloque y las direcciones salen de la salida de <code>hdfs fsck</code>.</p>
+
+  <figure>
+   <div class="scroll">
+   <svg class="dia" viewBox="0 0 1480 540" role="img" aria-label="El script ingesta_hdfs.sh en el PC pasa historico.csv por la entrada estándar al cliente HDFS, que corre en el contenedor namenode como un proceso aparte del NameNode. El cliente pide metadatos al NameNode por RPC, parte el archivo en tres bloques (32 MB, 32 MB y 24,4 MB) y los envía a los DataNodes, que se reenvían las réplicas entre sí. Cada DataNode termina con los tres bloques y avisa al NameNode con heartbeats e informes de bloques.">
+    <defs>
+     <marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--b)"/></marker>
+     <marker id="hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker>
+     <marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker>
+    </defs>
+    <g id="hcols"></g>
+
+    <!-- 1 PC -->
+    <rect class="box" x="40" y="70" width="300" height="230" rx="10"/>
+    <text x="56" y="98" class="h">Windows · Git Bash</text>
+    <rect class="chip" x="56" y="114" width="268" height="44" rx="6"/>
+    <text x="68" y="133" class="st" style="font-weight:600">scripts/ingesta_hdfs.sh</text><text x="68" y="150" class="sm">orquesta los pasos con docker compose</text>
+    <rect class="chip" x="56" y="168" width="268" height="44" rx="6"/>
+    <text x="68" y="187" class="st" style="font-weight:600">data/raw/historico.csv</text><text x="68" y="204" class="sm">92.651.007 bytes · 1.020.001 líneas</text>
+    <text x="56" y="240" class="sm">El archivo no se copia al contenedor:</text>
+    <text x="56" y="258" class="sm">viaja por la entrada estándar (stdin)</text>
+    <text x="56" y="276" class="sm">hacia el cliente HDFS.</text>
+
+    <!-- 2 Contenedor namenode -->
+    <rect class="box" x="420" y="70" width="340" height="400" rx="10"/>
+    <text x="436" y="98" class="h">Contenedor namenode</text>
+    <text x="436" y="116" class="sm">imagen gdm/hadoop:3.4.2</text>
+    <rect class="chip bb" x="440" y="130" width="300" height="96" rx="8" style="stroke-width:2.5"/>
+    <text x="456" y="156" class="h">Cliente HDFS</text>
+    <text x="456" y="176" class="tb">hdfs dfs -put · DFSClient (JVM)</text>
+    <text x="456" y="196">parte el archivo en bloques</text>
+    <text x="456" y="214">y cada bloque en paquetes de 64 KB</text>
+    <rect class="chip" x="440" y="320" width="300" height="120" rx="8"/>
+    <text x="456" y="346" class="h">Proceso NameNode :8020</text>
+    <text x="456" y="368">árbol de directorios</text>
+    <text x="456" y="388">archivo → lista de bloques</text>
+    <text x="456" y="408">bloque → DataNodes con réplica</text>
+    <text x="456" y="428" class="sm">nunca recibe los datos del archivo</text>
+    <text x="436" y="460" class="sm">mismo contenedor, dos procesos distintos</text>
+
+    <!-- 3 Bloques -->
+    <rect class="box" x="820" y="70" width="260" height="400" rx="10"/>
+    <text x="836" y="98" class="h">historico.csv en HDFS</text>
+    <text x="836" y="116" class="tn">bloque = 32 MB (33.554.432 B)</text>
+    <g id="hblocks"></g>
+    <text x="836" y="404" class="sm">el último bloque no se rellena:</text>
+    <text x="836" y="420" class="sm">ocupa solo lo que queda (24,4 MB)</text>
+    <text x="836" y="446" class="st">92,65 MB = 3 bloques</text>
+
+    <!-- 4 DataNodes -->
+    <rect class="box" x="1140" y="70" width="300" height="190" rx="10"/>
+    <text x="1156" y="98" class="h">DataNode 1</text><text x="1260" y="98" class="sm">172.18.0.5:9866 · su disco</text>
+    <rect class="box" x="1140" y="300" width="300" height="190" rx="10"/>
+    <text x="1156" y="328" class="h">DataNode 2</text><text x="1260" y="328" class="sm">172.18.0.9:9866 · su disco</text>
+    <g id="hdn"></g>
+
+    <g id="hedges"></g>
+   </svg>
+   </div>
+   <div class="key" style="color:var(--mut);margin-top:10px">
+    <span><i style="border-color:var(--b)"></i>Datos del archivo</span>
+    <span><i style="border-color:var(--ink)"></i>Metadatos (RPC al NameNode)</span>
+    <span><i style="border-color:var(--mut);border-top-style:dotted"></i>Control: heartbeat e informe de bloques</span>
+   </div>
+   <figcaption>El "cliente" no es el PC ni el NameNode: es el proceso <code>hdfs dfs -put</code>, que habla con el NameNode solo para saber dónde escribir y manda los bytes directo a los DataNodes. Con 2 DataNodes y replicación 2, cada DataNode termina con una copia completa de los 3 bloques.</figcaption>
+  </figure>
+
+  <h2 style="margin-top:44px">Escritura y lectura, paso a paso</h2>
+  <div class="fbar" role="group" aria-label="Controles de la secuencia">
+   <span>Proceso</span>
+   <button type="button" data-seq="w" aria-pressed="true">Escritura (put)</button>
+   <button type="button" data-seq="r" aria-pressed="false">Lectura (Spark, cat)</button>
+   <span class="sep"></span>
+   <button type="button" id="sprev">◀ Anterior</button>
+   <button type="button" id="snext">Siguiente ▶</button>
+   <button type="button" id="sall" aria-pressed="true">Ver todos</button>
+  </div>
+  <figure>
+   <div id="sinfo" aria-live="polite" style="margin-bottom:14px;padding:14px 18px;border:1.5px solid var(--line);border-radius:10px;background:var(--chip);min-height:84px;max-width:110ch"></div>
+   <div class="scroll">
+   <svg id="seq" class="dia" viewBox="0 0 1480 600" role="img" aria-label="Diagrama de secuencia entre el cliente, el NameNode y los dos DataNodes."></svg>
+   </div>
+   <figcaption>Use Siguiente para recorrer los pasos uno por uno: la explicación aparece arriba del diagrama. Las flechas azules llevan bytes del archivo; las de tinta son pedidos de metadatos; las grises son confirmaciones y avisos.</figcaption>
+  </figure>
+
+  <div style="margin-top:44px">
+   <div>
+    <h2>¿Quién es el cliente en cada momento?</h2>
+    <div class="scroll">
+    <table class="stack">
+     <thead><tr><th>Momento</th><th>Cliente HDFS</th><th>Dónde corre</th><th>Qué hace</th></tr></thead>
+     <tbody id="hclients"></tbody>
+    </table>
+    </div>
+   </div>
+   <div style="margin-top:36px">
+    <h2>Para la sustentación</h2>
+    <ul id="hpoints"></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="mapreduce" style="--k1:var(--b);--k2:var(--s);--k3:light-dark(#0f8a7a,#3fd1bd);--k4:light-dark(#b86e00,#ffb547)">
+ <div class="wrap">
+  <h2>Detalle del MapReduce: etapas e indicadores</h2>
+  <p style="margin:0 0 18px;max-width:86ch">Zoom a la caja "RDD: map → reduceByKey" del job batch. La entrada es la zona <code>processed</code> (970.211 mediciones válidas). Spark la lee en 4 particiones, y cada una la procesa una tarea en los executors de los Workers. Elija el indicador para ver qué emite cada etapa; la vista DataFrame muestra el mismo recorrido tal como lo planea Catalyst.</p>
+  <div class="fbar" role="group" aria-label="Indicador del MapReduce">
+   <span>Ver</span>
+   <button type="button" data-mr="temp" aria-pressed="true">Temperatura promedio</button>
+   <button type="button" data-mr="crit" aria-pressed="false">Críticos por región y día</button>
+   <button type="button" data-mr="df" aria-pressed="false">Mismo cálculo en DataFrame (Catalyst)</button>
+  </div>
+  <figure>
+   <div class="scroll">
+   <svg id="mrsvg" class="dia" viewBox="0 0 1480 640" role="img" aria-label="MapReduce en Spark: la entrada se divide en 4 particiones; en cada una el Map emite pares clave valor y el combiner los suma localmente; el shuffle envía cada clave a una partición de reducción según el hash de la clave, lo que marca el límite entre el stage 1 y el stage 2; el Reduce suma los parciales y la salida se guarda en HDFS y se compara con la versión DataFrame."></svg>
+   </div>
+   <div class="key" style="color:var(--mut);margin-top:10px">
+    <span>Color de cada punto = partición de destino, según <code>hash(clave) % 4</code>:</span>
+    <span><i style="border-color:var(--k1);border-top-style:solid"></i>R0</span>
+    <span><i style="border-color:var(--k2);border-top-style:solid"></i>R1</span>
+    <span><i style="border-color:var(--k3);border-top-style:solid"></i>R2</span>
+    <span><i style="border-color:var(--k4);border-top-style:solid"></i>R3</span>
+   </div>
+   <figcaption id="mrcap"></figcaption>
+  </figure>
+
+  <h2 style="margin-top:40px">Qué pasa en cada etapa</h2>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Etapa</th><th>Qué hace</th><th>Temperatura promedio</th><th>Críticos por región y día</th><th>Dónde se ve en la Spark UI</th></tr></thead>
+   <tbody id="mrrows"></tbody>
+  </table>
+  </div>
+
+  <h2 style="margin-top:40px">Para la sustentación</h2>
+  <ul id="mrpoints"></ul>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Cada etapa y su tecnología</h2>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Etapa</th><th>Tecnología</th><th>Qué hace</th><th>Evidencia para el examen</th></tr></thead>
+   <tbody id="rows"></tbody>
+  </table>
+  </div>
+  <p class="note">Propuesta de diseño: las versiones de las imágenes se fijan en la fase 2. Los puertos son los predeterminados de cada servicio y los recursos por Worker salen de <code>.env.example</code>.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Ciclo de vida de los datos en HDFS</h2>
+  <p style="margin:0 0 14px;max-width:80ch"><code>raw/</code> (crudo, inmutable) → <code>processed/</code> (validado, Parquet) → <code>results/</code> (indicadores y alertas)</p>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Zona</th><th>Contenido</th><th>Formato</th><th>Retención</th></tr></thead>
+   <tbody id="zones"></tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap cols">
+  <div>
+   <h2>Por qué Lambda simplificada</h2>
+   <ul>
+    <li><b>El caso tiene dos necesidades distintas.</b> Hay que reprocesar más de un millón de registros históricos para sacar indicadores, y también detectar condiciones críticas a medida que llegan los eventos.</li>
+    <li><b>El reprocesamiento es simple.</b> Los datos crudos quedan inmutables en <code>/datos/raw</code>. Si cambia una regla, se vuelve a ejecutar el job batch y se reescriben processed y results.</li>
+    <li><b>La desventaja clásica está controlada.</b> Lambda suele duplicar lógica, pero aquí las dos rutas importan el mismo módulo de reglas y comparten umbrales, así que no pueden divergir.</li>
+   </ul>
+  </div>
+  <div>
+   <h2>Frente a las alternativas</h2>
+   <ul>
+    <li><b>Simple, solo batch:</b> no cumple la detección continua de alertas.</li>
+    <li><b>Kappa:</b> exige guardar todo el historial en Kafka con retención larga, y reprocesar un millón de eventos como stream es más lento y difícil de verificar. El job batch que pide el examen quedaría como una segunda ruta difícil de justificar.</li>
+    <li><b>Puntos únicos de fallo:</b> el NameNode, el broker de Kafka y el Spark Master. El enunciado no exige alta disponibilidad para ellos.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+ const NS='http://www.w3.org/2000/svg';
+ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const put=(id,html)=>{document.getElementById(id).innerHTML=html};
+
+ // Etapas (columnas)
+ const stages=[[40,'Fuentes','Python'],[260,'Ingesta','Bash · Kafka'],[480,'Almacenamiento','HDFS · log Kafka'],[700,'Procesamiento','Apache Spark'],[1000,'Persistencia','Parquet en HDFS'],[1220,'Consulta','JupyterLab']];
+ put('stages',stages.map((s,i)=>`<circle cx="${s[0]+11}" cy="${82}" r="11" fill="var(--ink)"/><text x="${s[0]+11}" y="86" text-anchor="middle" class="num">${i+1}</text><text x="${s[0]+30}" y="80" class="col">${esc(s[1])}</text><text x="${s[0]+30}" y="96" class="sm">${esc(s[2])}</text>`).join(''));
+
+ // Pasos internos de los jobs
+ const chipRows=(list,x,y0,cls)=>list.map((t,i)=>`<rect class="chip ${cls}" x="${x}" y="${y0+i*32}" width="200" height="26" rx="5"/><text x="${x+10}" y="${y0+i*32+17}" class="st">${esc(t)}</text>`).join('');
+ put('bsteps',chipRows(['Leer CSV con esquema','Validar y anotar motivo','Deduplicar registros','Escribir Parquet particionado','Indicadores con groupBy','RDD: map → reduceByKey'],738,240,'bb'));
+ put('ssteps',chipRows(['readStream desde Kafka','from_json con esquema','Validar con las reglas','Alertas por umbral','Ventana 1 min + watermark','writeStream + checkpoint'],738,572,'sb'));
+
+ // Zonas HDFS y consultas
+ const two=(list,x,w,cls)=>list.map(r=>`<rect class="chip ${cls}" x="${x}" y="${r[0]}" width="${w}" height="44" rx="6"/><text x="${x+10}" y="${r[0]+19}" class="st" style="font-weight:600">${esc(r[1])}</text><text x="${x+10}" y="${r[0]+36}" class="sm">${esc(r[2])}</text>`).join('');
+ put('zb',two([[200,'/datos/processed','válidos · deduplicados'],[254,'/datos/rejected','inválidos + motivo'],[308,'/datos/results/batch','indicadores']],1012,156,'bb'));
+ put('zs','<text x="1014" y="572" class="sm">/datos/results/streaming</text>'+two([[580,'alertas','eventos críticos'],[634,'ventanas','temp. prom. por región'],[704,'/checkpoints','offsets y estado']],1012,156,'sb'));
+ put('qb',two([[176,'Temp. prom / máx / mín','región · día'],[226,'Humedad promedio','región · día'],[276,'Mediciones válidas','por dispositivo'],[326,'Mediciones inválidas','por región'],[376,'Eventos críticos','región · día']],1232,196,'bb'));
+ put('qs',two([[562,'Alertas en vivo','temp > 35 °C · suelo < 20 %'],[612,'Batería baja','batería < 15 %'],[662,'Temp. promedio','región · ventana 1 min'],[712,'Métricas de streaming','filas/s entrada vs proceso']],1232,196,'sb'));
+
+ // Monitoreo
+ const mon=[[130,'docker compose logs'],[350,'kafka-topics --describe'],[570,'hdfs dfsadmin -report'],[830,'Spark :8080 · app :4040'],[1090,'UI NameNode :9870'],[1330,'JupyterLab :8888']];
+ put('mon',mon.map(m=>`<rect class="chip" x="${m[0]-90}" y="896" width="180" height="40" rx="8"/><text x="${m[0]}" y="921" class="st">${esc(m[1])}</text>`).join(''));
+
+ // Aristas: [grupo, path, etiqueta, x, y, duración]
+ const edges=[
+  ['b','M220 275H258','CSV',239,265,1.6],
+  ['b','M440 275H478','put',459,265,1.6],
+  ['b','M660 275H710','lee',685,265,1.6],
+  ['b','M724 244V430','',0,0,2.4],
+  ['b','M948 300C974 300 974 222 998 222','',0,0,1.6],
+  ['b','M948 300C974 300 974 276 998 276','',0,0,1.6],
+  ['b','M948 300C974 300 974 330 998 330','',0,0,1.6],
+  ['b','M1180 222H1218','SQL',1199,212,1.6],
+  ['b','M1180 330H1218','SQL',1199,320,1.6],
+  ['s','M220 640H258','JSON',239,630,1],
+  ['s','M440 640H478','envía',459,630,1],
+  ['s','M660 640H710','lee',685,630,1],
+  ['s','M724 576V772','',0,0,1.6],
+  ['s','M506 611H646','',0,0,1.2],['s','M506 645H646','',0,0,1.2],['s','M506 679H646','',0,0,1.2],
+  ['s','M948 690C974 690 974 602 998 602','',0,0,1],
+  ['s','M948 690C974 690 974 656 998 656','',0,0,1],
+  ['s','M948 690C974 690 974 726 998 726','',0,0,1],
+  ['s','M1180 602H1218','SQL',1199,592,1],
+  ['s','M1180 656H1218','SQL',1199,646,1],
+  ['r','M830 448V436','',0,0,1.2],
+  ['r','M830 504V516','',0,0,1.2],
+  ['m','M350 717V850','métricas',378,790,2.2],
+  ['m','M830 794V850','',0,0,2.2],
+  ['m','M1090 794V850','',0,0,2.2],
+  ['m','M1330 794V850','',0,0,2.2]
+ ];
+ const look={b:['fb','db','ab','eb',''],s:['fs','ds','as','es',' s'],r:['fr','dr','ar','eo',''],m:['fm','dm','am','eo',' m']};
+ const html={eb:'',es:'',eo:''};
+ edges.forEach((e,i)=>{
+  const [k,d,lab,lx,ly,dur]=e,L=look[k];
+  const inner=d.startsWith('M506')||d.startsWith('M724');
+  let g=`<path class="base ${L[0]}" d="${d}"/>`;
+  if(!inner)g+=`<path class="flow${L[4]} ${L[0]}" d="${d}" marker-end="url(#${L[2]})"/>`;
+  if(lab)g+=`<text x="${lx}" y="${ly}" text-anchor="middle" class="lab">${esc(lab)}</text>`;
+  const r=k==='m'?3:inner?3.5:4.5;
+  g+=`<g class="dot"><circle r="${r}" class="${L[1]}"><animateMotion dur="${dur}s" begin="${((i*.37)%dur).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`;
+  if(inner||k==='b'||k==='s')g+=`<circle r="${r}" class="${L[1]}"><animateMotion dur="${dur}s" begin="${((i*.37+dur/2)%dur).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`;
+  g+='</g>';
+  html[L[3]]+=g;
+ });
+ Object.keys(html).forEach(id=>put(id,html[id]));
+
+ // Tabla de etapas
+ const rows=[
+  ['Orquestación','Docker Compose','Levanta todos los servicios en una red interna, con volúmenes persistentes, versiones fijas y healthchecks','compose.yaml y scripts de arranque, detención y verificación','n'],
+  ['Fuente histórica','Python + NumPy','Genera al menos 1M de registros con semilla fija e inyecta duplicados, nulos y valores fuera de rango','Generador y muestra reproducible en data/','b'],
+  ['Fuente continua','Python + kafka-python','Publica eventos JSON en Kafka con frecuencia configurable (10 eventos/s por defecto)','Productor y eventos en el topic','s'],
+  ['Ingesta batch','Bash + cliente HDFS','Sube el histórico a /datos/raw y verifica bloques y replicación','Salida de hdfs fsck y estructura de carpetas','b'],
+  ['Ingesta streaming','Apache Kafka, 1 broker en modo KRaft','Topic iot-sensores con 3 particiones y clave device_id; desacopla productor y consumidor','Descripción del topic y offsets','s'],
+  ['Almacenamiento','Hadoop HDFS: 1 NameNode y 2 DataNodes','Guarda datos crudos, procesados, rechazados, resultados y checkpoints, con replicación 2','hdfs dfsadmin -report y UI del NameNode','n'],
+  ['Calidad','Módulo Python compartido (common/quality.py)','Aplica las mismas reglas y umbrales en batch y en streaming','docs/reglas_calidad.md y conteo de registros afectados','n'],
+  ['Batch','Spark DataFrame, Master y 2 Workers','Lee con esquema, valida, deduplica, guarda en Parquet y calcula indicadores por región, día y dispositivo','Parquet en HDFS y tareas en ambos Workers en la Spark UI','b'],
+  ['MapReduce','Spark RDD: map + reduceByKey','Calcula un indicador pasando por Map, Shuffle y Reduce, y lo compara con el resultado de DataFrame','Código y comparación de resultados','b'],
+  ['Streaming','Spark Structured Streaming','Genera alertas (temp > 35 °C, suelo < 20 %, batería < 15 %) y la temperatura promedio por región en ventanas de 1 min con watermark','Alertas, ventanas y checkpoints en HDFS','s'],
+  ['Consulta','JupyterLab + Spark SQL','Consulta los indicadores y las alertas guardados en Parquet','Notebook con las consultas','n'],
+  ['Monitoreo','UIs de HDFS y Spark, progreso de streaming, logs','Verifica el estado, la distribución del trabajo y el rendimiento','Capturas y logs en docs/evidencias','n']
+ ];
+ const col={b:'var(--b)',s:'var(--s)',n:'var(--mut)'};
+ put('rows',rows.map(r=>`<tr><td><span class="tag" style="background:${col[r[4]]}"></span>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join(''));
+
+ const zones=[
+  ['/datos/raw/','Histórico tal como se generó','CSV/JSON','Permanente (base del reprocesamiento)'],
+  ['/datos/processed/','Registros válidos y deduplicados','Parquet particionado','Se regenera desde raw'],
+  ['/datos/rejected/','Registros inválidos con motivo','Parquet','Para auditoría de calidad'],
+  ['/datos/results/batch/','Indicadores batch','Parquet','Se regenera'],
+  ['/datos/results/streaming/','Alertas e indicadores por ventana','Parquet','Acumulativa'],
+  ['/checkpoints/','Estado de las consultas streaming','Interno de Spark','Mientras viva la consulta']
+ ];
+ put('zones',zones.map(z=>`<tr><td><code>${esc(z[0])}</code></td><td>${esc(z[1])}</td><td>${esc(z[2])}</td><td>${esc(z[3])}</td></tr>`).join(''));
+
+ // Controles
+ const fig=document.getElementById('fig'),svg=document.getElementById('dia');
+ const btns=[...document.querySelectorAll('.fbar button[data-f]')];
+ btns.forEach(b=>b.addEventListener('click',()=>{
+  fig.classList.remove('only-b','only-s');
+  if(b.dataset.f)fig.classList.add(b.dataset.f);
+  btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ }));
+ const play=document.getElementById('play');
+ play.addEventListener('click',()=>{
+  const p=!fig.classList.contains('paused');
+  fig.classList.toggle('paused',p);
+  p?svg.pauseAnimations():svg.unpauseAnimations();
+  play.setAttribute('aria-pressed',String(p));
+  play.textContent=p?'Reanudar animación':'Pausar animación';
+ });
+}
+</script>
+<script>
+{
+ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const put=(id,html)=>{document.getElementById(id).innerHTML=html};
+
+ // Columnas de la figura del cliente
+ const cols=[[40,'Tu PC'],[420,'Cliente y NameNode'],[820,'Partición en bloques'],[1140,'DataNodes (réplicas)']];
+ put('hcols',cols.map((c,i)=>`<circle cx="${c[0]+11}" cy="36" r="11" fill="var(--ink)"/><text x="${c[0]+11}" y="40" text-anchor="middle" class="num">${i+1}</text><text x="${c[0]+30}" y="41" class="col">${esc(c[1])}</text>`).join(''));
+
+ // Bloques con alto proporcional al tamaño
+ const blocks=[['blk_1073741840','bloque 0','33.554.432 B',132,84],['blk_1073741841','bloque 1','33.554.432 B',224,84],['blk_1073741842','bloque 2','25.542.143 B',316,64]];
+ put('hblocks',blocks.map(b=>`<rect class="chip bb" x="832" y="${b[3]}" width="236" height="${b[4]}" rx="6"/><text x="846" y="${b[3]+24}" class="st" style="font-weight:600">${b[1]} · ${b[0]}</text><text x="846" y="${b[3]+44}" class="sm">${b[2]}</text>`).join(''));
+ const dn=(y0)=>blocks.map((b,i)=>`<rect class="chip bb" x="1156" y="${y0+i*44}" width="268" height="36" rx="6"/><text x="1168" y="${y0+i*44+23}" class="st">${b[1]} · ${b[0].slice(-3)} · ${i<2?'32 MB':'24,4 MB'}</text>`).join('');
+ put('hdn',dn(114)+dn(344));
+
+ // Aristas: [tipo, path, etiqueta, x, y, anchor]
+ const ed=[
+  ['d','M340 190H438','stdin',389,180,'middle'],
+  ['r','M560 228V318','pregunta dónde escribir',552,276,'end'],
+  ['r','M640 318V228','responde DataNodes',648,276,'start'],
+  ['d','M740 178H818','bloques',779,168,'middle'],
+  ['d','M1080 174C1110 174 1110 150 1138 150','840, 841 → DN1',1106,198,'middle'],
+  ['d','M1080 348C1110 348 1110 380 1138 380','842 → DN2',1109,404,'middle'],
+  ['d','M1270 262V298','réplica 840, 841',1262,284,'end'],
+  ['d','M1330 298V262','réplica 842',1338,284,'start'],
+  ['m','M1290 490V518H590V442','heartbeat cada 3 s e informe de bloques (ambos DataNodes)',940,510,'middle']
+ ];
+ const L={d:['fb','db','hb',''],r:['fr','dr','hr',''],m:['fm','dm','hm',' m']};
+ put('hedges',ed.map((e,i)=>{const [k,d,lab,x,y,a]=e,l=L[k];
+  return `<path class="base ${l[0]}" d="${d}"/><path class="flow${l[3]} ${l[0]}" d="${d}" marker-end="url(#${l[2]})"/>`+
+  `<text x="${x}" y="${y}" text-anchor="${a}" class="lab">${esc(lab)}</text>`+
+  `<g class="dot"><circle r="${k==='m'?3:4}" class="${l[1]}"><animateMotion dur="${k==='m'?3:1.6}s" begin="-${(i*.3).toFixed(1)}s" repeatCount="indefinite" path="${d}"/></circle></g>`}).join(''));
+
+ // Secuencias: [desde, hacia, texto, tipo, explicación]
+ const X={C:200,N:580,D1:960,D2:1300};
+ const NAMES=[['C','Cliente HDFS','hdfs dfs / executor'],['N','NameNode','metadatos'],['D1','DataNode 1','172.18.0.5'],['D2','DataNode 2','172.18.0.9']];
+ const SEQ={
+  w:{loop:[3,9],loopTxt:'se repite por bloque: 841 → [DN1, DN2] · 842 → [DN2, DN1]',steps:[
+   ['C','N','create(/datos/raw/historico.csv, réplicas=2, bloque=32 MB)','r','El cliente pide al NameNode crear el archivo. El NameNode comprueba la ruta y los permisos (con -f reemplaza el archivo anterior). Todavía no viaja ningún dato.'],
+   ['N','C','OK: entrada creada, archivo "en construcción"','r','El NameNode registra el archivo en su árbol de directorios (en memoria y en el edit log). El archivo existe pero aún no tiene bloques.'],
+   ['C','N','addBlock()','r','Cuando el cliente tiene listos los primeros 32 MB pide un bloque nuevo.'],
+   ['N','C','blk_…840 → [DN1, DN2]','r','El NameNode asigna el ID del bloque y elige 2 DataNodes, porque la replicación es 2. El orden de la lista es el orden del pipeline.'],
+   ['C','D1','paquetes de 64 KB con checksum','d','El cliente parte el bloque en paquetes de unos 64 KB, cada uno con su checksum, y los manda solo al primer DataNode de la lista.'],
+   ['D1','D2','reenvía cada paquete','d','DN1 guarda cada paquete en su disco y a la vez lo reenvía a DN2. Así el cliente sube los bytes una sola vez aunque haya 2 réplicas.'],
+   ['D2','D1','ack','a','DN2 es el último del pipeline y confirma a DN1.'],
+   ['D1','C','ack: DN1 y DN2 tienen el paquete','a','DN1 confirma al cliente solo cuando él y DN2 tienen el paquete. Si un DataNode falla a mitad del bloque, el cliente rearma el pipeline con los nodos sanos.'],
+   ['D1','N','DN1 y DN2: bloque recibido','a','Cada DataNode avisa al NameNode que guardó el bloque, y así el NameNode arma su mapa bloque → DataNodes. Los pasos 3 a 9 se repiten para los 3 bloques; en el bloque 842 el NameNode puso a DN2 primero.'],
+   ['C','N','complete(): cierra el archivo','r','El cliente cierra el archivo. Desde aquí es inmutable: HDFS es write once, read many, por eso /datos/raw nunca se modifica y sirve para reprocesar.']
+  ]},
+  r:{steps:[
+   ['C','N','getBlockLocations(/datos/raw/historico.csv)','r','Para leer, el cliente (un executor de Spark, o hdfs dfs -cat) solo le pregunta al NameNode dónde están los bloques.'],
+   ['N','C','840 → [DN1, DN2] · 841 → [DN1, DN2] · 842 → [DN2, DN1]','r','El NameNode responde la lista de bloques en orden y, para cada uno, los DataNodes con réplica ordenados por cercanía al cliente. No envía ningún byte del archivo.'],
+   ['C','D1','readBlock(blk_…840)','r','El cliente se conecta directo al primer DataNode de la lista del bloque 0.'],
+   ['D1','C','bytes del bloque 0 (verifica checksum)','d','Los datos van del DataNode al cliente sin pasar por el NameNode. Si un checksum no coincide, el cliente reporta el bloque corrupto y lee la otra réplica.'],
+   ['C','D1','readBlock(blk_…841) ✕ sin respuesta','x','Ejemplo de la prueba de fallos (fase 7): DN1 está detenido y no responde.'],
+   ['C','D2','readBlock(blk_…841) en la otra réplica','r','El cliente pasa a la siguiente réplica de la lista. Por eso, con replicación 2, el archivo sigue legible con un DataNode caído; queda sub-replicado hasta que el nodo vuelva.'],
+   ['D2','C','bytes del bloque 1','d','DN2 entrega el bloque 1 completo.'],
+   ['C','D2','readBlock(blk_…842)','r','Para el bloque 2 el primero de la lista ya era DN2.'],
+   ['D2','C','bytes del bloque 2 (24,4 MB)','d','Último bloque: solo 25.542.143 bytes.'],
+   ['C','C','une los bloques en orden → 92.651.007 bytes','s','El cliente entrega los bytes en orden como un solo archivo. En Spark no lo lee un solo cliente: cada tarea lee un rango del archivo (un split) en paralelo en los Workers.']
+  ]}
+ };
+ const svg=document.getElementById('seq'),info=document.getElementById('sinfo');
+ const Y0=150,DY=42;
+ const yOf=(S,i)=>Y0+i*DY+(S.loop&&i>=S.loop[0]-1?30:0)+(S.loop&&i>S.loop[1]-1?14:0);
+ let mode='w',cur=-1;
+ const KL={d:['fb','hb','tb'],r:['fr','hr',''],a:['fm','hm','tn'],x:['fs','',''],s:['fr','','']};
+ function draw(){
+  const S=SEQ[mode],n=S.steps.length,H=yOf(S,n-1)+60;
+  svg.setAttribute('viewBox',`0 0 1480 ${H}`);
+  let h=svg.querySelector('defs')?'':'';
+  h+=`<defs><marker id="qb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--b)"/></marker><marker id="qr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="qm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker></defs>`;
+  NAMES.forEach(([k,t,s])=>{const x=X[k];
+   h+=`<line x1="${x}" y1="84" x2="${x}" y2="${H-14}" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 5"/>`+
+   `<rect class="box${k==='C'?' bb':''}" x="${x-110}" y="24" width="220" height="60" rx="10"${k==='C'?' style="stroke-width:2.5"':''}/><text x="${x}" y="50" text-anchor="middle" class="h">${esc(t)}</text><text x="${x}" y="70" text-anchor="middle" class="sm">${esc(s)}</text>`;});
+  if(S.loop){const [a,b]=S.loop,y1=yOf(S,a-1)-52,y2=yOf(S,b-1)+16;
+   h+=`<rect x="60" y="${y1}" width="1380" height="${y2-y1}" rx="8" fill="none" stroke="var(--mut)" stroke-dasharray="6 4"/><rect x="60" y="${y1}" width="80" height="22" rx="4" fill="var(--mut)"/><text x="100" y="${y1+15}" text-anchor="middle" style="fill:var(--bg);font-weight:700;font-size:12px">loop × 3</text><text x="152" y="${y1+16}" class="sm">${esc(S.loopTxt)}</text>`;}
+  S.steps.forEach((s,i)=>{
+   const [f,t,txt,k]=s,y=yOf(S,i),x1=X[f],x2=X[t],l=KL[k];
+   const on=cur<0||cur===i,op=on?1:.18;
+   h+=`<g style="opacity:${op};transition:opacity .25s">`;
+   h+=`<circle cx="${x1}" cy="${y}" r="11" fill="${cur===i?'var(--s)':'var(--ink)'}"/><text x="${x1}" y="${y+4}" text-anchor="middle" class="num">${i+1}</text>`;
+   if(f===t){
+    h+=`<rect class="chip" x="${x1+18}" y="${y-14}" width="420" height="28" rx="6"/><text x="${x1+30}" y="${y+5}" class="st" style="font-weight:600">${esc(txt)}</text>`;
+   }else{
+    const dir=x2>x1?1:-1,a=x1+dir*14,b=x2-dir*4,d=`M${a} ${y}H${b}`;
+    if(k==='x'){const m=(a+b)/2;
+     h+=`<path d="M${a} ${y}H${m}" fill="none" stroke="var(--s)" stroke-width="2.5" stroke-dasharray="3 5"/><path d="M${m-8} ${y-8}l16 16M${m+8} ${y-8}l-16 16" stroke="var(--s)" stroke-width="3"/>`;
+    }else{
+     h+=`<path class="base ${l[0]}" d="${d}"/><path class="flow${k==='a'?' m':''} ${l[0]}" d="${d}" marker-end="url(#${l[1]==='hb'?'qb':l[1]==='hm'?'qm':'qr'})"/>`;
+     if(on&&cur===i)h+=`<circle r="4.5" class="${l[0]==='fb'?'db':l[0]==='fm'?'dm':'dr'}"><animateMotion dur="1.1s" repeatCount="indefinite" path="${d}"/></circle>`;
+    }
+    h+=`<text x="${(x1+x2)/2}" y="${y-9}" text-anchor="middle" class="lab${l[2]?' '+l[2]:''}"${k==='x'?' style="fill:var(--s)"':''}>${esc(txt)}</text>`;
+   }
+   h+='</g>';
+  });
+  svg.innerHTML=h;
+  if(cur<0)info.innerHTML=`<b>${mode==='w'?'Escritura':'Lectura'}: ${n} pasos.</b> El NameNode solo maneja metadatos (flechas de tinta); los bytes del archivo (flechas azules) van siempre entre el cliente y los DataNodes. Pulse Siguiente para ver cada paso explicado.`;
+  else info.innerHTML=`<b>Paso ${cur+1} de ${n}.</b> ${esc(S.steps[cur][4])}`;
+  document.getElementById('sall').setAttribute('aria-pressed',String(cur<0));
+ }
+ const sb=[...document.querySelectorAll('button[data-seq]')];
+ sb.forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.seq;cur=-1;sb.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw();}));
+ document.getElementById('snext').addEventListener('click',()=>{const n=SEQ[mode].steps.length;cur=cur+1>=n?0:cur+1;draw();});
+ document.getElementById('sprev').addEventListener('click',()=>{const n=SEQ[mode].steps.length;cur=cur<=0?n-1:cur-1;draw();});
+ document.getElementById('sall').addEventListener('click',()=>{cur=-1;draw();});
+ draw();
+
+ put('hclients',[
+  ['Carga del histórico','hdfs dfs -put (lo lanza ingesta_hdfs.sh)','contenedor namenode','Escribe /datos/raw/historico.csv'],
+  ['Verificación','hdfs dfs -stat, hdfs fsck','contenedor namenode','Solo consulta metadatos al NameNode; no lee bloques'],
+  ['Job batch','executors de Spark','spark-worker-1 y 2','Leen /datos/raw por rangos y escriben processed, rejected y results/batch'],
+  ['Streaming','executors de Spark','spark-worker-1 y 2','Escriben results/streaming y /checkpoints'],
+  ['Consulta','driver de Spark (y sus executors)','jupyter','Leen los Parquet de results con Spark SQL']
+ ].map(r=>`<tr><td>${esc(r[0])}</td><td><code>${esc(r[1])}</code></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join(''));
+
+ document.getElementById('hpoints').innerHTML=[
+  ['El NameNode es maestro y los DataNodes esclavos.','El NameNode guarda solo metadatos. Si cae, los bloques siguen en los discos pero nadie sabe dónde están: es el punto único de fallo.'],
+  ['Con 2 DataNodes y replicación 2,','cada DataNode tiene una copia completa de los 3 bloques. Si cae uno, el archivo se lee desde el otro.'],
+  ['Bloques de 32 MB solo para ver la división.','El valor por defecto es 128 MB: bloques grandes significan menos metadatos en la memoria del NameNode.'],
+  ['El último bloque no se rellena:','ocupa 24,4 MB en disco, no 32.'],
+  ['Localidad de datos.','En nuestro Compose los Workers no comparten contenedor con los DataNodes, así que la lectura siempre va por la red. En un clúster real Spark manda cada tarea al nodo que tiene el bloque.'],
+  ['Rack awareness.','Sin topología configurada todos los nodos están en /default-rack. Con racks, HDFS pone una réplica en otro rack para sobrevivir a la caída de un rack completo.']
+ ].map(p=>`<li><b>${esc(p[0])}</b> ${esc(p[1])}</li>`).join('');
+}
+</script>
+
+<script>
+{
+ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const svg=document.getElementById('mrsvg'),cap=document.getElementById('mrcap');
+ const K=['var(--k1)','var(--k2)','var(--k3)','var(--k4)'];
+ const ROWS=[180,280,380,480],CH=70;
+ const M={
+  temp:{cols:['Entrada','Map','Combiner','Shuffle','Reduce','Salida'],
+   sub:['Parquet processed','map(lambda)','reduce local','hash(clave) % 4','reduceByKey','HDFS + comparación'],
+   inp:['partición 0','~242 mil filas'],map:['((región, día), (temp, 1))','((Meta, 11-03), (29.4, 1))'],
+   comb:['(suma, conteo) por clave','≤ 180 parciales'],red:['suma+suma, conteo+conteo','~45 claves cada una'],
+   shuf:'Exchange: cada clave viaja a una sola partición',
+   out:['temp_promedio_rdd','180 grupos','promedio = suma / conteo','vs DataFrame: 0 diferencias','RDD ≈ 3 s · DataFrame ≈ 0,3 s'],
+   cap:'El combiner suma (temperatura, conteo) dentro de cada partición antes del shuffle, así que por la red viajan como máximo 180 parciales por partición en lugar de 970 mil pares. El promedio se calcula solo al final: el promedio de promedios no da el promedio.'},
+  crit:{cols:['Entrada','Map','Combiner','Shuffle','Reduce','Salida'],
+   sub:['Parquet processed','map(a_par)','reduce local','hash(clave) % 4','reduceByKey(sumar)','HDFS + comparación'],
+   inp:['partición 0','~242 mil filas'],map:['((región, día), (c, t, s, b))','ej. (1, 0, 1, 0) = crítico por suelo'],
+   comb:['4 contadores sumados','≤ 180 parciales'],red:['suma posición a posición','~45 claves cada una'],
+   shuf:'Un solo shuffle para los 4 contadores',
+   out:['criticos_rdd','180 grupos · 131.580 críticos','72.142 temp · 46.655 suelo','18.359 batería','vs batch guardado: 0 diferencias'],
+   cap:'Cada medición emite 4 contadores de 0 o 1 y se suman posición por posición en un solo shuffle. Si se filtra antes del map, el map emite 131.580 pares en vez de 970.211, pero los días sin críticos desaparecen del resultado.'},
+  df:{cols:['FileScan','Project','HashAggregate','Exchange','HashAggregate','Resultado'],
+   sub:['solo 3 columnas','arma la clave','parcial','hashpartitioning','final','sin pasar por Python'],
+   inp:['FileScan parquet','region, temperature, fecha'],map:['Project','cast(fecha) → clave'],
+   comb:['partial_avg, partial_count','= (suma, conteo)'],red:['avg = suma / conteo','HashAggregate final'],
+   shuf:'Exchange hashpartitioning(región, fecha, 12)',
+   out:['Mismo MapReduce','pero dentro de la JVM','código generado (Tungsten)','column pruning en Parquet','≈ 10× más rápido que el RDD'],
+   cap:'df.explain() muestra que Catalyst arma el mismo recorrido: agregado parcial (el combiner), Exchange (el shuffle) y agregado final. Usa 12 particiones (spark.sql.shuffle.partitions) que AQE puede unir; aquí se dibujan 4 para comparar.'}
+ };
+ const X={inp:40,map:290,comb:560,red:980,out:1230},W=200;
+ function render(m){
+  const d=M[m];let h='';
+  h+=`<defs><marker id="mra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--b)"/></marker></defs>`;
+  // Encabezados
+  [40,290,560,780,980,1230].forEach((x,i)=>{h+=`<circle cx="${x+11}" cy="36" r="11" fill="var(--ink)"/><text x="${x+11}" y="40" text-anchor="middle" class="num">${i+1}</text><text x="${x+30}" y="35" class="col">${esc(d.cols[i])}</text><text x="${x+30}" y="51" class="sm">${esc(d.sub[i])}</text>`;});
+  // Executors (bandas) y límite de stage
+  h+=`<rect x="276" y="128" width="500" height="200" rx="12" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/><text x="288" y="146" class="sm">Executor · Worker 1 (2 núcleos)</text>`;
+  h+=`<rect x="276" y="340" width="500" height="200" rx="12" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/><text x="288" y="358" class="sm">Executor · Worker 2 (2 núcleos)</text>`;
+  h+=`<line x1="880" y1="92" x2="880" y2="600" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="8 6"/><text x="870" y="100" text-anchor="end" class="lab" style="fill:var(--ink)">Stage 1 · map</text><text x="890" y="100" class="lab" style="fill:var(--ink)">Stage 2 · reduce</text>`;
+  h+=`<text x="880" y="624" text-anchor="middle" class="sm">el shuffle corta el job en dos stages (transformación "wide")</text>`;
+  // Filas
+  ROWS.forEach((y,i)=>{
+   const c1=i<2?y-6:y+6; // dejar aire para las etiquetas de executor
+   h+=`<rect class="chip" x="${X.inp}" y="${y-CH/2+8}" width="${W}" height="${CH-16}" rx="8"/><text x="${X.inp+12}" y="${y-2}" class="st" style="font-weight:600">${esc(d.inp[0].replace('0',i))}</text><text x="${X.inp+12}" y="${y+16}" class="sm">${esc(d.inp[1])}</text>`;
+   h+=`<rect class="chip bb" x="${X.map}" y="${c1-CH/2+12}" width="${W+20}" height="${CH-20}" rx="8"/><text x="${X.map+12}" y="${c1-2}" class="st" style="font-weight:600">${esc(d.map[0])}</text><text x="${X.map+12}" y="${c1+15}" class="sm">${esc(d.map[1])}</text>`;
+   h+=`<rect class="chip bb" x="${X.comb}" y="${c1-CH/2+12}" width="${W}" height="${CH-20}" rx="8"/><text x="${X.comb+12}" y="${c1-2}" class="st" style="font-weight:600">${esc(d.comb[0])}</text><text x="${X.comb+12}" y="${c1+15}" class="sm">${esc(d.comb[1])}</text>`;
+   h+=`<rect class="chip" x="${X.red}" y="${y-CH/2+8}" width="${W}" height="${CH-16}" rx="8" style="stroke:${K[i]};stroke-width:2.5"/><text x="${X.red+12}" y="${y-2}" class="st" style="font-weight:600">R${i} · ${esc(d.red[0])}</text><text x="${X.red+12}" y="${y+16}" class="sm">${esc(d.red[1])}</text>`;
+   // aristas horizontales
+   [[X.inp+W,X.map,y,c1],[X.map+W+20,X.comb,c1,c1]].forEach(([a,b,ya,yb],j)=>{
+    const p=`M${a} ${ya}C${(a+b)/2} ${ya} ${(a+b)/2} ${yb} ${b-2} ${yb}`;
+    h+=`<path class="base fb" d="${p}"/><path class="flow fb" d="${p}" marker-end="url(#mra)"/>`;
+    for(let k=0;k<2;k++)h+=`<circle r="4" fill="${K[(i+k+j)%4]}" class="mrdot"><animateMotion dur="1.4s" begin="-${(k*.7+i*.2).toFixed(2)}s" repeatCount="indefinite" path="${p}"/></circle>`;
+   });
+   // shuffle: de cada combiner a cada reducer
+   ROWS.forEach((y2,j)=>{
+    const a=X.comb+W,b=X.red-2,p=`M${a} ${c1}C${a+110} ${c1} ${b-110} ${y2} ${b} ${y2}`;
+    h+=`<path d="${p}" fill="none" stroke="${K[j]}" stroke-width="1.4" opacity=".35"/>`;
+    h+=`<circle r="3.5" fill="${K[j]}" class="mrdot"><animateMotion dur="2s" begin="-${((i*4+j)*.13).toFixed(2)}s" repeatCount="indefinite" path="${p}"/></circle>`;
+   });
+   // reduce -> salida
+   const p=`M${X.red+W} ${y}C${X.out-20} ${y} ${X.out-20} 330 ${X.out-2} 330`;
+   h+=`<path class="base fb" d="${p}"/><path class="flow fb" d="${p}" marker-end="url(#mra)"/><circle r="4" fill="${K[i]}" class="mrdot"><animateMotion dur="1.6s" begin="-${(i*.4).toFixed(1)}s" repeatCount="indefinite" path="${p}"/></circle>`;
+  });
+  h+=`<text x="${(X.comb+W+X.red)/2}" y="572" text-anchor="middle" class="lab" style="fill:var(--ink)">${esc(d.shuf)}</text>`;
+  // Salida
+  h+=`<rect class="box bb" x="${X.out}" y="200" width="210" height="260" rx="10" style="fill:var(--chip);stroke-width:2"/>`;
+  d.out.forEach((t,i)=>{h+=`<text x="${X.out+14}" y="${232+i*42}" class="${i===0?'h':'st'}"${i===d.out.length-1?' style="font-weight:600;fill:var(--b)"':''}>${esc(t)}</text>`;});
+  svg.innerHTML=h;
+  cap.textContent=d.cap;
+ }
+ const btns=[...document.querySelectorAll('button[data-mr]')];
+ btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render(b.dataset.mr);}));
+ render('temp');
+
+ document.getElementById('mrrows').innerHTML=[
+  ['1 · Entrada','Spark divide el Parquet en particiones; cada partición es una tarea','4 particiones de ~242 mil filas','Igual, con las columnas de alertas','Stages → stage 1: 4 tasks repartidas entre los 2 executors'],
+  ['2 · Map','Transformación "narrow": cada fila se convierte en un par sin mirar otras filas','((región, día), (temp, 1))','((región, día), (c, t, s, b)) con 0 o 1','Mismo stage que la lectura (no hay shuffle entre ellos)'],
+  ['3 · Combiner','reduceByKey reduce dentro de cada partición antes de enviar','≤ 180 (suma, conteo) por partición','≤ 180 tuplas de 4 contadores','Shuffle Write: pocos KB por tarea'],
+  ['4 · Shuffle','Cada clave viaja a la partición hash(clave) % 4; marca el fin del stage 1','Mismas claves agrupadas en una partición','Igual; un solo shuffle para los 4 indicadores','Límite entre stages en el DAG; Shuffle Read en el stage 2'],
+  ['5 · Reduce','Suma final de los parciales de cada clave','suma/conteo → promedio con mapValues','Suma posición a posición','Stage 2: 4 tasks'],
+  ['6 · Salida','Escritura en HDFS y validación','results/batch/temp_promedio_rdd; 0 diferencias con DataFrame','results/batch/criticos_rdd; 0 diferencias con el batch guardado','SQL / DataFrame para el join de comparación']
+ ].map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?`<b>${esc(c)}</b>`:esc(c)}</td>`).join('')}</tr>`).join('');
+
+ document.getElementById('mrpoints').innerHTML=[
+  ['Narrow vs wide.','map y filter son narrow: cada partición se procesa sola. reduceByKey es wide: necesita datos de todas las particiones, por eso hay shuffle y un stage nuevo.'],
+  ['El combiner no siempre se puede usar.','Sirve si la operación es asociativa y conmutativa (sumar, contar, máximo). Un promedio no lo es: por eso se reduce (suma, conteo).'],
+  ['reduceByKey vs groupByKey.','groupByKey manda todos los valores por la red sin combinar; reduceByKey combina antes. Con 970 mil filas la diferencia es grande.'],
+  ['Filtrar antes del shuffle','reduce el trabajo, pero las claves sin datos desaparecen del resultado.'],
+  ['DataFrame vs RDD.','Mismo esquema map → combine → shuffle → reduce, pero el DataFrame lo planea Catalyst y lo ejecuta en la JVM; el RDD en PySpark pasa cada fila por Python.']
+ ].map(p=>`<li><b>${esc(p[0])}</b> ${esc(p[1])}</li>`).join('');
+}
+</script>
+
+</body>
+</html>

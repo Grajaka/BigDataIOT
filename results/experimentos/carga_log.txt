@@ -1,0 +1,9 @@
+== Nivel 50 ev/s durante 60 s
+Resumen: {"enviados": 3000, "faltantes": 34, "invalidos": 62, "duplicados": 60, "tardios": 55}
+== Nivel 200 ev/s durante 60 s
+Resumen: {"enviados": 12000, "faltantes": 130, "invalidos": 232, "duplicados": 228, "tardios": 232}
+== Nivel 500 ev/s durante 60 s
+Resumen: {"enviados": 29999, "faltantes": 312, "invalidos": 570, "duplicados": 579, "tardios": 612}
+== Nivel 1000 ev/s durante 60 s
+Resumen: {"enviados": 60005, "faltantes": 599, "invalidos": 1170, "duplicados": 1175, "tardios": 1227}
+Listo: results/experimentos/streaming_progreso.txt y results/experimentos/streaming_niveles.csv

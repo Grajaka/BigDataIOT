@@ -1,0 +1,23 @@
+# Datos masivos regenerables (no se suben)
+data/raw/
+data/*.csv
+data/*.json
+!data/sample/
+# Volúmenes, checkpoints y salidas pesadas
+volumes/
+checkpoints/
+results/**/*.parquet
+spark-events/
+# Entorno local y credenciales
+.env
+*.log
+!docs/evidencias/*.log
+!results/experimentos/logs/*.log
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+
+# Preparación personal de la sustentación (no se sube)
+q&a.md
+sustentacion.md
